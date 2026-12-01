@@ -77,6 +77,19 @@ service cloud.firestore {
     match /season/{id}    { allow read: if signedIn(); allow write: if signedIn() && perm('season'); }
     match /seasons/{id}   { allow read: if signedIn(); allow write: if signedIn() && perm('season'); }
 
+    // ---- كأس السوبر ----
+    match /super/{id}    { allow read: if signedIn(); allow write: if signedIn() && perm('cupManage'); }
+    match /superRes/{id} { allow read: if signedIn(); allow write: if signedIn() && (perm('cupReport') || perm('cupManage')); }
+    match /supers/{id}   { allow read: if signedIn(); allow write: if signedIn() && (perm('cupReport') || perm('cupManage')); }
+
+    // ---- جوائز الموسم (الكرة الذهبية بتصويت، المهاجم والدفاع تلقائي) ----
+    match /awards/{id} { allow read: if signedIn(); allow write: if signedIn() && perm('elManage'); }
+    match /bVotes/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && perm('pvVote') && request.resource.data.uid == me() && ownId(id);
+      allow delete: if signedIn() && ownId(id);
+    }
+
     // ---- الأخبار ----
     match /posts/{id} {
       allow read: if signedIn();
