@@ -29,7 +29,11 @@ async function main() {
   }
   for (const d of await q('cupRes')) {
     const r = d.data();
-    events.push({ key: 'cup:' + d.id, title: 'نتيجة كأس الخميس', body: `${r.a} ${r.sa} - ${r.sb} ${r.b}`, url: './#cup', actor: r.by });
+    events.push({ key: 'cup:' + d.id, title: 'نتيجة دوري أبطال الخميس', body: `${r.a} ${r.sa} - ${r.sb} ${r.b}`, url: './#cup', actor: r.by });
+  }
+  for (const d of await q('superRes')) {
+    const r = d.data();
+    events.push({ key: 'sup:' + d.id, title: 'نتيجة كأس السوبر', body: `${r.a} ${r.sa} - ${r.sb} ${r.b}`, url: './#supercup', actor: r.by });
   }
   for (const d of await q('dayRes')) {
     const r = d.data();
@@ -45,13 +49,11 @@ async function main() {
   const bag = new Date(fakeNow + 3 * 3600 * 1000); // UTC+3
   if (bag.getUTCDay() === 4 && bag.getUTCHours() >= 17) {
     const today = bag.toISOString().slice(0, 10);
-    const cfg = (await db.doc('election/config').get()).data();
-    const elToday = cfg && (cfg.round === today || cfg.forceOpen);
     events.push({
       key: 'thu:' + today,
       title: 'اليوم الخميس',
-      body: elToday ? `تصويت انتخابات الرئيس مفتوح: ${cfg.c1} ضد ${cfg.c2}. لا تنسى كأس الخميس.` : 'كأس الخميس اليوم. جهّز نفسك!',
-      url: elToday ? './#election' : './#cup',
+      body: 'دوري أبطال الخميس اليوم. جهّز نفسك!',
+      url: './#cup',
     });
   }
 
