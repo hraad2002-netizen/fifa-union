@@ -475,8 +475,8 @@ body.ucl-cup-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 
 /* ===== Template-image tiers (bronze/silver/gold/red) ===== */
 .pcw.tpl.red{--img:url("icons/card-red.webp");--ar:0.7028;--tx:#ffe6d6;--tx2:#ffe6d6;--sl:12.06%;--sw:21.51cqw;--stp:11.64%;--b1:26.16cqw;--b2:13.37cqw;--pl:33.58%;--pr:11.19%;--pt:5.21%;--ph:69.48cqw;--rt:54.03%;--rh:15.99cqw;--s0:67.52%;--sh:24.71cqw;--ft:87.23%}
-.pcw.tpl.gold{--img:url("icons/card-gold.webp");--ar:0.7140;--tx:#4a3205;--tx2:#4a3205;--sl:16.57%;--sw:18.44cqw;--stp:14.61%;--b1:21.76cqw;--b2:14.27cqw;--pl:35.01%;--pr:10.66%;--pt:6.58%;--ph:67.72cqw;--rt:54.94%;--rh:14.41cqw;--s0:68.62%;--sh:23.78cqw;--ft:89.51%}
-.pcw.tpl.silver{--img:url("icons/card-silver.webp");--ar:0.6743;--tx:#1b282e;--tx2:#1b282e;--sl:10.80%;--sw:23.46cqw;--stp:13.11%;--b1:25.46cqw;--b2:14.20cqw;--pl:34.26%;--pr:10.19%;--pt:6.24%;--ph:70.99cqw;--rt:54.11%;--rh:13.89cqw;--s0:68.47%;--sh:25.93cqw;--ft:90.84%}
+.pcw.tpl.gold{--img:url("icons/card-gold.webp");--ar:0.7134;--tx:#fff3cc;--tx2:#fff3cc;--txn:#3a2806;--sl:15.79%;--sw:18.42cqw;--stp:15.61%;--b1:20.50cqw;--b2:12.33cqw;--pl:34.21%;--pr:12.19%;--pt:7.21%;--ph:66.20cqw;--rt:54.45%;--rh:14.40cqw;--s0:66.70%;--sh:25.35cqw;--ft:87.25%}
+.pcw.tpl.silver{--img:url("icons/card-silver.webp");--ar:0.7134;--tx:#f3f6f9;--tx2:#f3f6f9;--txn:#1d252b;--sl:15.79%;--sw:18.42cqw;--stp:15.61%;--b1:20.50cqw;--b2:12.33cqw;--pl:34.21%;--pr:12.19%;--pt:7.21%;--ph:66.20cqw;--rt:54.45%;--rh:14.40cqw;--s0:66.70%;--sh:25.35cqw;--ft:87.25%}
 .pcw.tpl.bronze{--img:url("icons/card-bronze.webp");--ar:0.6640;--tx:#3a2316;--tx2:#f8e3d2;--sl:15.03%;--sw:19.79cqw;--stp:17.49%;--b1:21cqw;--b2:11cqw;--pl:34.82%;--pr:8.63%;--pt:11.36%;--ph:60.12cqw;--rt:51.28%;--rh:16.07cqw;--s0:68.08%;--sh:25.74cqw;--ft:89.82%}
 .pcw.tpl .pc{clip-path:none;aspect-ratio:var(--ar);background:var(--img) center/100% 100% no-repeat}
 .pcw.tpl .pc-in,.pcw.tpl .pc-ring,.pcw.tpl .hl,.pcw.tpl .fnl{display:none!important}
@@ -493,7 +493,7 @@ body.ucl-cup-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .pcw.tpl .ttl{font-size:3cqw;max-width:var(--sw);overflow-wrap:anywhere}
 .pcw.tpl .pc-photo{left:calc(var(--pl) + 1cqw);right:calc(var(--pr) + 4cqw);top:calc(var(--pt) + 4cqw);width:auto;height:calc(var(--ph) - 5cqw);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 76%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 16%,#000 76%,transparent);mask-composite:intersect}
 .pcw.tpl .pc-photo .av{object-position:50% 18%}
-.pcw.tpl .fn{left:10cqw;right:10cqw;top:var(--rt);height:var(--rh);line-height:var(--rh);font-size:8cqw;color:var(--tx)}
+.pcw.tpl .fn{left:10cqw;right:10cqw;top:var(--rt);height:var(--rh);line-height:var(--rh);font-size:8cqw;color:var(--txn,var(--tx))}
 .pcw.tpl .pc-stats{left:15cqw;right:15cqw;top:var(--s0);height:var(--sh)}
 .pcw.tpl .pc-stats .fcol{justify-content:space-around;padding:0 1.6cqw;gap:0}
 .pcw.tpl .stt{height:auto;gap:1.8cqw}
@@ -504,9 +504,9 @@ body.ucl-cup-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .pcw.tpl .pc-foot .tb{transform:scale(.72);transform-origin:top center;margin-bottom:-6cqw;background:rgba(20,12,8,.78);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .pcw.tpl .pc-trend{right:7cqw;top:calc(var(--pt) + var(--ph) - 7cqw)}
 .pcw.diamond .pc-b1{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}.pcw.diamond .pc-b3{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
-.pcw.tpl.diamond{--img:url("icons/card-diamond.webp");--ar:0.6743;--tx:#f8e6ad;--tx2:#f8e6ad;--sl:10.80%;--sw:23.46cqw;--stp:13.11%;--b1:25.46cqw;--b2:14.20cqw;--pl:34.26%;--pr:10.19%;--pt:6.24%;--ph:70.99cqw;--rt:54.11%;--rh:13.89cqw;--s0:68.47%;--sh:25.93cqw;--ft:90.84%}
+.pcw.tpl.diamond{--img:url("icons/card-diamond.webp");--ar:0.7134;--tx:#f6e3a6;--tx2:#f6e3a6;--txn:#f6e3a6;--sl:15.79%;--sw:18.42cqw;--stp:15.61%;--b1:20.50cqw;--b2:12.33cqw;--pl:34.21%;--pr:12.19%;--pt:7.21%;--ph:66.20cqw;--rt:54.45%;--rh:14.40cqw;--s0:66.70%;--sh:25.35cqw;--ft:87.25%}
 .pcw.tpl.diamond .ovr,.pcw.tpl.diamond .fn{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f8e6ad}
-.pcw.tpl.diamond .fn{color:#3b2a06}
+.pcw.tpl.diamond .fn{color:#f6e3a6}
 .pcw.diamond.tpl{filter:drop-shadow(0 0 10px rgba(110,150,255,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.55))}
 .pcw.tpl .pc-crest,.pcw.tpl .pc-st{color:var(--tx)}
 /* shine over the card shape (all tiers) */
@@ -529,3 +529,6 @@ body.ucl-cup-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .pcw.tpl .ttl{font-size:4.5cqw;font-weight:800;line-height:1.15;max-width:none;white-space:nowrap}
 .pcw.tpl .pc-photo.cut{left:calc(var(--pl) + 7cqw);right:calc(var(--pr) + 5cqw);top:calc(var(--pt) + 9cqw);height:calc(var(--ph) - 7cqw)}
 .pcw.diamond.tpl{filter:drop-shadow(0 0 7px rgba(90,120,210,.4)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.pcw.tpl.gold .pc-left,.pcw.tpl.gold .pc-stats,.pcw.tpl.silver .pc-left,.pcw.tpl.silver .pc-stats{text-shadow:0 .25cqw .7cqw rgba(0,0,0,.55)}
+.pcw.tpl.gold .pc-cup b,.pcw.tpl.silver .pc-cup b{text-shadow:0 0 .8cqw rgba(255,255,255,.75)}
+.pcw.tpl.gold .fn,.pcw.tpl.silver .fn{text-shadow:0 .15cqw .4cqw rgba(255,255,255,.35)}
