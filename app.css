@@ -514,3 +514,5 @@ body.ucl-cup-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .pcw.tpl:nth-child(2n) .pc::after{animation-delay:-1.9s}.pcw.tpl:nth-child(3n) .pc::after{animation-delay:-3.6s}
 @keyframes pcshine{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.pcw.tpl .pc::after{animation:none}}
+.pcw.tpl .pc-photo.cut{-webkit-mask-image:none;mask-image:none;left:calc(var(--pl) - 2cqw);right:calc(var(--pr) - 1cqw);top:calc(var(--pt) - 3cqw);height:calc(var(--ph) + 3.5cqw)}
+.pcw.tpl .pc-photo.cut .av{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .8cqw 1.4cqw rgba(0,0,0,.35))}
