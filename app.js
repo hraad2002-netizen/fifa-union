@@ -1295,7 +1295,7 @@ RENDER.cards=function(){
       '<div class="pc-left"><div class="pc-b1"><span class="ovr num'+(String(r.o).length>2?' l3':'')+'">'+r.o+'</span><span class="tname">'+T.n+'</span></div><i class="hl"></i>'+
       '<div class="pc-b2"><svg class="pc-crest" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 8 11v22c0 17 10 30 24 36 14-6 24-19 24-36V11z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 27l6 4.5-2.3 7h-7.4l-2.3-7z" fill="currentColor"/></svg></div><i class="hl"></i>'+
       '<div class="pc-b3"><span class="pc-st">'+new Array(T.stars+1).join('★')+'</span>'+(titleTag(c.n)||'<span class="ttl">'+T.rib+'</span>')+'</div></div>'+(tr?'<div class="pc-trend">'+tr+'</div>':'')+
-      '<div class="pc-photo">'+avatar(c.n,'lg')+'</div>'+
+      '<div class="pc-photo'+(/^data:image\/(webp|png)/.test(S.photoBy[c.n]||'')?' cut':'')+'">'+avatar(c.n,'lg')+'</div>'+
       '<h3 class="fn">'+esc(c.n)+'</h3><i class="fnl"></i>'+
       '<div class="pc-stats"><div class="fcol">'+st(s.p,'مباريات')+st(s.w,'فوز')+st(s.l,'خسارة')+'</div><div class="fcol">'+st(s.gf,'أهداف')+st(trophiesOf(c.n),'بطولات')+st(ab.ball,'كرة ذهبية')+'</div></div>'+
       '<div class="pc-foot"><i class="hl"></i>'+trophyBadge(c.n)+'</div></article></div>';
@@ -1368,6 +1368,11 @@ function resizePhoto(file,size){
   return new Promise(function(res,rej){
     var img=new Image(),url=URL.createObjectURL(file);
     img.onload=function(){
+      if(/image\/(png|webp)/.test(file.type)){
+        var k=Math.min(1,420/img.height),cw=Math.round(img.width*k),ch=Math.round(img.height*k),cc=document.createElement('canvas');
+        cc.width=cw;cc.height=ch;cc.getContext('2d').drawImage(img,0,0,cw,ch);
+        URL.revokeObjectURL(url);var wp=cc.toDataURL('image/webp',.88);res(/^data:image\/webp/.test(wp)?wp:cc.toDataURL('image/png'));return;
+      }
       var s=Math.min(img.width,img.height),c=document.createElement('canvas');
       c.width=c.height=size;
       c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);
