@@ -1289,12 +1289,16 @@ RENDER.cards=function(){
   el.innerHTML=leg+'<div class="cards">'+list.map(function(c,ci){
     var s=c.s,r=c.r,ab=awardCounts(c.n);
     var tr=r.d==null?'':'<span class="trend '+(r.d>0?'up':r.d<0?'dn':'eq')+'">'+(r.d>0?'▲ +'+r.d:r.d<0?'▼ '+r.d:'● 0')+'</span>';
-    var T=r.tier,v=3,stars=new Array(T.stars+1).join('★');
-    return '<div class="fcw lux v'+v+' '+T.k+'"><article class="fcard">'+(v===2?'<div class="rays"></div>':'<div class="wm">'+T.wm+'</div>')+cardFrame(ci)+'<div class="gstars">'+stars+'</div>'+
-      '<div class="fin"><div class="ftopr"><div class="fl"><span class="ovr num">'+r.o+'</span><span class="tname">'+r.tier.n+'</span>'+titleTag(c.n)+tr+'</div><div class="fpic">'+avatar(c.n,'lg')+'</div></div>'+
-      '<h3 class="fn">'+esc(c.n)+'</h3>'+(v===2?'<div class="rib"><span>★ '+T.rib+' ★</span></div>':'')+'<div class="fline"></div>'+
-      '<div class="fgrid"><div class="fcol">'+st(s.p,'مباريات')+st(s.w,'فوز')+st(s.l,'خسارة')+'</div><div class="fcol">'+st(s.gf,'أهداف')+st(trophiesOf(c.n),'بطولات')+st(ab.ball,'كرة ذهبية')+'</div></div>'+
-      '<div class="ftro">'+trophyBadge(c.n)+'</div></div></article></div>';
+    var T=r.tier;
+    var tpl=true;
+    return '<div class="pcw '+T.k+(tpl?' tpl':'')+'"><article class="pc"><div class="pc-in"></div><i class="pc-ring"></i>'+
+      '<div class="pc-left"><div class="pc-b1"><span class="ovr num'+(String(r.o).length>2?' l3':'')+'">'+r.o+'</span><span class="tname">'+T.n+'</span></div><i class="hl"></i>'+
+      '<div class="pc-b2"><svg class="pc-crest" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 8 11v22c0 17 10 30 24 36 14-6 24-19 24-36V11z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 27l6 4.5-2.3 7h-7.4l-2.3-7z" fill="currentColor"/></svg></div><i class="hl"></i>'+
+      '<div class="pc-b3"><span class="pc-st">'+new Array(T.stars+1).join('★')+'</span>'+(titleTag(c.n)||'<span class="ttl">'+T.rib+'</span>')+'</div></div>'+(tr?'<div class="pc-trend">'+tr+'</div>':'')+
+      '<div class="pc-photo">'+avatar(c.n,'lg')+'</div>'+
+      '<h3 class="fn">'+esc(c.n)+'</h3><i class="fnl"></i>'+
+      '<div class="pc-stats"><div class="fcol">'+st(s.p,'مباريات')+st(s.w,'فوز')+st(s.l,'خسارة')+'</div><div class="fcol">'+st(s.gf,'أهداف')+st(trophiesOf(c.n),'بطولات')+st(ab.ball,'كرة ذهبية')+'</div></div>'+
+      '<div class="pc-foot"><i class="hl"></i>'+trophyBadge(c.n)+'</div></article></div>';
   }).join('')+'</div>';
 };
 
