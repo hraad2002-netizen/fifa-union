@@ -29,8 +29,8 @@ var GROUPS=[
   {k:'court',t:'القاضي',i:'gavel',leaves:['court']},
   {k:'more',t:'المزيد',i:'menu',leaves:['me','cards','stats','hall','admin']}
 ];
-var LEAF_T={news:'أخبار الاتحاد',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر',wc:'كأس العالم',court:'قاضي الاتحاد',cards:'بطاقات الاتحاد',stats:'إحصائيات ومواجهات',hall:'قاعة المشاهير',league:'دوري الموسم',admin:'الإدارة',me:'ملفي'};
-var LEAF_S={league:'الدوري',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر',wc:'كأس العالم',me:'ملفي',cards:'البطاقات',stats:'الإحصائيات',hall:'القاعة',admin:'الإدارة'};
+var LEAF_T={news:'أخبار الاتحاد',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس الصيادي',wc:'كأس العالم',court:'قاضي الاتحاد',cards:'بطاقات الاتحاد',stats:'إحصائيات ومواجهات',hall:'قاعة المشاهير',league:'دوري الموسم',admin:'الإدارة',me:'ملفي'};
+var LEAF_S={league:'الدوري',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس الصيادي',wc:'كأس العالم',me:'ملفي',cards:'البطاقات',stats:'الإحصائيات',hall:'القاعة',admin:'الإدارة'};
 
 var S={sanctions:[],ousted:null,members:[],manual:[],players:[],photoBy:{},roles:{},perms:{},draw:null,config:null,president:null,eVotes:[],superCur:null,superRes:[],supers:[],wcCur:null,wcChamps:[],awards:[],bVotes:[],cup:null,cupRes:[],champs:[],terms:[],posts:[],likes:[],replies:[],cases:[],caseVotes:[],season:null,seasons:[],dayRes:[]};
 var db=null,auth=null,uid=null,canWrite=true,signing=false,configMissing=false,authMode='login',booted=false,plLoaded=false,rolesLoaded=false,claimed=false;
@@ -339,7 +339,7 @@ RENDER.hall=function(){
   var seas=S.seasons.slice().sort(function(a,b){return (b.n||0)-(a.n||0)}).filter(function(x){return x.table&&x.table[0]&&x.table[0].p>0});
   h+='<div class="card"><h3>أبطال الدوري</h3><ul class="hl">'+(seas.length?seas.map(function(x){return '<li><span>الموسم '+esc(x.n)+'</span><b>'+esc(x.table[0].n)+' ('+x.table[0].pts+' نقطة)</b></li>'}).join(''):'<li class="muted">ما انتهى موسم بعد.</li>')+'</ul></div>';
   var sps=S.supers.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
-  h+='<div class="card"><h3>أبطال كأس السوبر</h3><ul class="hl">'+(sps.length?sps.map(function(c){return '<li><span>سوبر رقم '+sOrd[c.id]+' <span class="muted">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
+  h+='<div class="card"><h3>أبطال كأس الصيادي</h3><ul class="hl">'+(sps.length?sps.map(function(c){return '<li><span>سوبر رقم '+sOrd[c.id]+' <span class="muted">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
   var aws=S.awards.slice().sort(function(a,b){return (b.n||0)-(a.n||0)});
   h+='<div class="card"><h3>جوائز المواسم</h3><ul class="hl">'+(aws.length?aws.map(function(a){return '<li class="awrow"><span>الموسم '+esc(a.n)+'</span><b>'+(a.ballon?'الكرة الذهبية: '+esc(a.ballon.name):'')+(a.striker?'<br>المهاجم: '+esc(a.striker.name):'')+(a.defender?'<br>الدفاع: '+esc(a.defender.name):'')+'</b></li>'}).join(''):'<li class="muted">تنعلن بنهاية كل موسم.</li>')+'</ul></div>';
   el.innerHTML=h;
@@ -363,13 +363,14 @@ RENDER.league=function(){
   if(as){
     var now=Date.now()+1,ms=leagueMatches(as.startedAt,now),d='';
     try{d=new Date(as.startedAt).toLocaleDateString(LOC,{day:'numeric',month:'long',timeZone:TZ})}catch(e){}
-    h+='<div class="card"><p class="eyebrow">الموسم '+as.n+' جاري</p><p class="hint" style="margin:0">بدأ '+esc(d)+' · '+ms.length+' مباراة. الموسم ما ينتهي إلا لما القائد ينهيه.</p>'+(mg?'<div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="seasonend">إنهاء الموسم</button></div>':'')+'</div>';
+    var seaCard='<div class="card"><p class="eyebrow">الموسم '+as.n+' جاري</p><p class="hint" style="margin:0">بدأ '+esc(d)+' · '+ms.length+' مباراة. الموسم ما ينتهي إلا لما القائد ينهيه.</p>'+(mg?'<div class="row" style="margin-top:12px"><button type="button" class="btn ghost sm" data-act="seasonend">إنهاء الموسم</button></div>':'')+'</div>';
     h+=tableHTML(leagueTable(as.startedAt,now));
     h+=seasonSanHTML(as.startedAt,now);
     h+='<p class="hint">فوز 3 نقاط وتعادل نقطة. تنحسب مباريات القرعة اليومية ودوري أبطال الخميس، وتعادل الكأس بركلات الترجيح ينحسب تعادل. عمود "كأس" هو عدد ألقاب الكأس بهالموسم.</p>';
     h+='<h2>آخر النتائج</h2>'+(ms.length?'<ul class="matches">'+ms.slice(0,10).map(resultRow).join('')+'</ul>':'<p class="empty">ما اكو نتائج بعد. سجّل نتائج مباريات القرعة أو الكأس.</p>');
+    h+=seaCard;
   }else{
-    h+='<div class="card"><p class="eyebrow">ما اكو موسم شغال</p><p class="hint">النتائج ما تنحسب بالدوري لين القائد يبدأ موسم.</p>'+(mg?'<button type="button" class="btn" data-act="seasonstart">'+(S.season?'ابدأ موسم جديد':'ابدأ الموسم الأول')+'</button>':'')+(lastSeason()?'<div class="row2"><button type="button" class="btn ghost" data-tab="supercup">كأس السوبر</button><button type="button" class="btn ghost" data-tab="awards">جوائز الموسم</button></div>':'')+'</div>';
+    h+='<div class="card"><p class="eyebrow">ما اكو موسم شغال</p><p class="hint">النتائج ما تنحسب بالدوري لين القائد يبدأ موسم.</p>'+(mg?'<button type="button" class="btn" data-act="seasonstart">'+(S.season?'ابدأ موسم جديد':'ابدأ الموسم الأول')+'</button>':'')+(lastSeason()?'<div class="row2"><button type="button" class="btn ghost" data-tab="supercup">كأس الصيادي</button><button type="button" class="btn ghost" data-tab="awards">جوائز الموسم</button></div>':'')+'</div>';
   }
   var past=S.seasons.slice().sort(function(a,b){return (b.n||0)-(a.n||0)});
   if(past.length){
@@ -396,7 +397,7 @@ function endSeason(){
   run(async function(){
     await db.doc('seasons/'+s.id).set({n:s.n,start:s.startedAt,end:end,table:rows});
     await db.doc('season/current').set({id:s.id,n:s.n,startedAt:s.startedAt,endedAt:end});
-    await postSys('انتهى الموسم '+s.n+(champ?'. بطل الدوري: '+champ.n+' بـ '+champ.pts+' نقطة. الهداف: '+rows.slice().sort(function(a,b){return b.gf-a.gf})[0].n+'.':'.')+' تبويب كأس السوبر وجوائز الموسم صار مفتوح.');
+    await postSys('انتهى الموسم '+s.n+(champ?'. بطل الدوري: '+champ.n+' بـ '+champ.pts+' نقطة. الهداف: '+rows.slice().sort(function(a,b){return b.gf-a.gf})[0].n+'.':'.')+' تبويب كأس الصيادي وجوائز الموسم صار مفتوح.');
     toast('انتهى الموسم');
   });
 }
@@ -930,7 +931,7 @@ function trophyBadge(n,lg){
 }
 function cabinetHTML(n){
   var c=trophyCounts(n);
-  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span class="cabwc"><img src="icons/league-cup.webp" alt="" aria-hidden="true"> الدوري <b class="num">'+c.league+'</b></span><span>السوبر <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
+  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span class="cabwc"><img src="icons/league-cup.webp" alt="" aria-hidden="true"> الدوري <b class="num">'+c.league+'</b></span><span>الصيادي <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
 }
 
 /* ---------- super cup ---------- */
@@ -969,20 +970,20 @@ RENDER.supercup=function(){
   var el=$('#superBody'),cap=capture(el),m=superModel(),ls=lastSeason(),mg=can('cupManage'),h='';
   h+='<div class="card"><p class="hint" style="margin:0">قبل بداية كل موسم جديد: أول 4 مراكز بالموسم اللي خلص يلعبون. الأول ضد الرابع، والثاني ضد الثالث، والفائزان بالنهائي.</p></div>';
   if(m){
-    if(m.champion)h+='<div class="card win supwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس السوبر رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
+    if(m.champion)h+='<div class="card win supwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس الصيادي رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
     h+='<p class="hint" style="margin:0 0 4px">من الموسم '+esc(m.season)+'</p>';
     h+='<h3 class="rh">نصف النهائي</h3><div class="ms">'+superMatchHTML(m.rounds[0],m)+superMatchHTML(m.rounds[1],m)+'</div>';
     h+='<h3 class="rh">النهائي</h3><div class="ms">'+superMatchHTML(m.rounds[2],m)+'</div>';
   }
   var fresh=ls&&(!m||m.sid!==ls.id);
-  if(!ls)h+='<div class="card"><p class="empty" style="margin:0">لما ينتهي أول موسم تنفتح كأس السوبر.</p></div>';
+  if(!ls)h+='<div class="card"><p class="empty" style="margin:0">لما ينتهي أول موسم تنفتح كأس الصيادي.</p></div>';
   else if(fresh){
     var top=(ls.table||[]).filter(function(r){return r.p>0}).slice(0,4).map(function(r){return r.n});
-    h+='<div class="card admin-note"><h3>كأس السوبر للموسم '+esc(ls.n)+'</h3>'+(top.length>=2?'<ul class="hl">'+top.map(function(n,i){return '<li><span class="muted num">'+(i+1)+'</span><b>'+nameTag(n)+'</b></li>'}).join('')+'</ul>':'<p class="empty">ما اكو لاعبين كفاية بالموسم.</p>')+
-      (mg&&top.length>=2?'<button type="button" class="btn" data-act="supstart">ابدأ كأس السوبر</button>':'<p class="hint">ننتظر القائد أو المساعد يبدأها.</p>')+'</div>';
+    h+='<div class="card admin-note"><h3>كأس الصيادي للموسم '+esc(ls.n)+'</h3>'+(top.length>=2?'<ul class="hl">'+top.map(function(n,i){return '<li><span class="muted num">'+(i+1)+'</span><b>'+nameTag(n)+'</b></li>'}).join('')+'</ul>':'<p class="empty">ما اكو لاعبين كفاية بالموسم.</p>')+
+      (mg&&top.length>=2?'<button type="button" class="btn" data-act="supstart">ابدأ كأس الصيادي</button>':'<p class="hint">ننتظر القائد أو المساعد يبدأها.</p>')+'</div>';
   }
   var sOrd=ordMap(S.supers),sp=S.supers.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
-  h+='<h2>أبطال السوبر</h2>'+(sp.length?'<ul class="matches">'+sp.map(function(c){
+  h+='<h2>أبطال الصيادي</h2>'+(sp.length?'<ul class="matches">'+sp.map(function(c){
     return '<li class="match"><span class="n num">'+sOrd[c.id]+'</span><span class="p">'+nameTag(c.name)+'</span><span class="vs">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></li>';
   }).join('')+'</ul>':'<p class="empty">لسا ما اكو بطل للسوبر.</p>');
   el.innerHTML=h;restore(cap);
@@ -996,8 +997,8 @@ function startSuper(){
   var n=S.supers.length+1;
   run(async function(){
     await db.doc('super/current').set({id:Date.now().toString(36),n:n,sid:ls.id,season:ls.n,seeds:t,at:Date.now()});
-    await postSys('بدأت كأس السوبر رقم '+n+' (الموسم '+ls.n+'): '+t[0]+' ضد '+(t[3]||'—')+'، و'+t[1]+' ضد '+(t[2]||'—')+'.');
-    toast('بدأت كأس السوبر');
+    await postSys('بدأت كأس الصيادي رقم '+n+' (الموسم '+ls.n+'): '+t[0]+' ضد '+(t[3]||'—')+'، و'+t[1]+' ضد '+(t[2]||'—')+'.');
+    toast('بدأت كأس الصيادي');
   });
 }
 function saveSuper(f){
@@ -1013,7 +1014,7 @@ function saveSuper(f){
     if(st==='f'){
       var scity=pickCity(S.champs.concat(S.supers));
       await db.doc('supers/'+sid).set({name:w,n:n,season:season,city:scity,at:Date.now()});
-      await postSys('بطل كأس السوبر رقم '+n+': '+w+'. مبروك!');
+      await postSys('بطل كأس الصيادي رقم '+n+': '+w+'. مبروك!');
     }
     toast('انحفظت النتيجة');
   });
@@ -1224,7 +1225,7 @@ RENDER.awards=function(){
     h+=awardsBlock(aw);
   }else{
     var br=ballonRace(sea);
-    h+='<div class="aw ballon open"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-ball"/></svg><div class="awt"><p class="awk">الكرة الذهبية (تلقائي)</p><p class="aws" style="margin:2px 0 6px">نقاط الدوري + 10 نقاط عن كل كأس (دوري أبطال الخميس والسوبر) بالموسم.</p>'+(br.length?raceList(br,function(x){return x.score+' ('+x.pts+' + '+x.cups+' كأس)'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
+    h+='<div class="aw ballon open"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-ball"/></svg><div class="awt"><p class="awk">الكرة الذهبية (تلقائي)</p><p class="aws" style="margin:2px 0 6px">نقاط الدوري + 10 نقاط عن كل كأس (دوري أبطال الخميس والصيادي) بالموسم.</p>'+(br.length?raceList(br,function(x){return x.score+' ('+x.pts+' + '+x.cups+' كأس)'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     var st=race.strikers[0],df=race.defenders[0];
     h+='<div class="aw striker"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-bolt"/></svg><div class="awt"><p class="awk">أفضل مهاجم (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأكثر أهداف بالنسبة لمبارياته (من '+race.minP+' مباريات فأكثر)</p>'+(st?raceList(race.strikers,function(x){return f1(x.a)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     h+='<div class="aw defender"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-shield"/></svg><div class="awt"><p class="awk">أفضل دفاع (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأقل أهداف تدخل مرماه بالنسبة لمبارياته</p>'+(df?raceList(race.defenders,function(x){return f1(x.d)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
@@ -1572,7 +1573,7 @@ document.addEventListener('click',function(e){
     case 'cupstart':if(S.cup)armed(t,'تأكيد؟ الكأس الحالية تنمسح من الشاشة',startCup);else startCup();break;
     case 'clr':clearRes(+d.r,+d.i);break;
     case 'dayclr':if(S.draw&&S.draw.id&&can('cupManage')){var di=d.i;run(function(){return db.doc('dayRes/'+S.draw.id+'_'+di).delete()})}break;
-    case 'seasonstart':{var ls0=lastSeason();if(ls0&&(!S.superCur||S.superCur.sid!==ls0.id))armed(t,'كأس السوبر ما انلعبت. ابدأ بأي حال؟',startSeason);else startSeason()}break;
+    case 'seasonstart':{var ls0=lastSeason();if(ls0&&(!S.superCur||S.superCur.sid!==ls0.id))armed(t,'كأس الصيادي ما انلعبت. ابدأ بأي حال؟',startSeason);else startSeason()}break;
     case 'seasonend':armed(t,'تأكيد إنهاء الموسم؟',endSeason);break;
     case 'like':toggleLike(d.id);break;
     case 'thread':openThreads[d.id]=!openThreads[d.id];RENDER.news();break;
