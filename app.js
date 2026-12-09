@@ -354,6 +354,8 @@ function resultRow(m){
 }
 RENDER.league=function(){
   var as=activeSeason(),mg=can('season'),h='';
+  var lastS=S.seasons.slice().sort(function(a,b){return (b.n||0)-(a.n||0)})[0],lastWn=lastS&&lastS.table&&lastS.table[0];
+  if(lastWn)h+='<div class="cuphero lgchamp"><div class="halo"></div><img class="cupbig" src="icons/league-cup.webp" alt="" aria-hidden="true"><h2 class="cht">'+esc(lastWn.n)+'</h2><p class="chs">بطل الدوري · الموسم '+lastS.n+' ('+lastWn.pts+' نقطة)</p></div>';
   if(as){
     var now=Date.now()+1,ms=leagueMatches(as.startedAt,now),d='';
     try{d=new Date(as.startedAt).toLocaleDateString(LOC,{day:'numeric',month:'long',timeZone:TZ})}catch(e){}
@@ -924,7 +926,7 @@ function trophyBadge(n,lg){
 }
 function cabinetHTML(n){
   var c=trophyCounts(n);
-  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span>الدوري <b class="num">'+c.league+'</b></span><span>السوبر <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
+  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span class="cabwc"><img src="icons/league-cup.webp" alt="" aria-hidden="true"> الدوري <b class="num">'+c.league+'</b></span><span>السوبر <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
 }
 
 /* ---------- super cup ---------- */
