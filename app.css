@@ -569,3 +569,35 @@ body.pl-bg .plnote .hs{color:#f5c542}
 @media (max-width:380px){body.pl-bg .lt td.pl,body.pl-bg .lt th.pl{width:124px;max-width:124px;min-width:124px}}
 :root.pl-root:not([data-skin])::before,:root.pl-root:not([data-skin])::after{display:none}
 body.pl-bg .lt td.num,body.pl-bg .lt td.pts{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- World Cup ---------- */
+.wchero{display:flex;gap:12px;align-items:center}
+.wchero .wccup{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 10px rgba(255,190,40,.5))}
+.wcgs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.wcg .tbl-wrap{overflow-x:auto}
+.wct{width:100%;min-width:340px;border-collapse:collapse}
+.wct th,.wct td{padding:8px 6px;text-align:center;font-size:13px;white-space:nowrap}
+.wct th.pl,.wct td.pl{text-align:start;white-space:normal;min-width:110px}
+.wct td{border-top:1px solid rgba(128,128,160,.22);direction:ltr;unicode-bidi:isolate}
+.wct td.pl{direction:rtl}
+.wct tr.el td.pl{box-shadow:inset -3px 0 0 #00ff87}
+.wct .pts{font-weight:800}
+.wcl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wcm{border:1px solid rgba(128,128,160,.25);border-radius:12px;padding:8px 10px}
+.wct2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wct2 .p{flex:1;min-width:0;overflow-wrap:anywhere}
+.wct2 .p:last-child{text-align:end}
+.wct2 .sc{flex:none;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.wcf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wcf .btn{grid-column:1/-1}
+.wcf label{display:grid;gap:4px;font-size:12px}
+.wcm .btn.sm{margin-top:6px;padding:4px 10px;font-size:12px}
+.wcpick{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wcp{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;border-radius:12px;border:1.5px solid rgba(128,128,160,.35);background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.wcp.on{border-color:#00c46a;background:rgba(0,255,135,.12)}
+.wck{font-weight:800;color:#00c46a}
+.wcwin{text-align:center}
+.wcgs.fresh .wcg{animation:wcpop .6s ease both}
+.wcgs.fresh .wcg:nth-child(2){animation-delay:.35s}
+@keyframes wcpop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media (min-width:700px){.wcgs{grid-template-columns:1fr 1fr}}
