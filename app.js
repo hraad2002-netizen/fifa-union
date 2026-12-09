@@ -586,7 +586,7 @@ function showTab(t){
   if(!RENDER[t])t='news';
   if(t==='admin'&&!canManage())t='me';
   tab=t;lastLeaf[groupOf(t).k]=t;
-  try{document.body.classList.toggle('ucl-cup-bg',t==='cup');document.body.classList.toggle('wc-bg',t==='wc');document.documentElement.classList.toggle('wc-root',t==='wc');document.body.classList.toggle('pl-bg',t==='league');document.documentElement.classList.toggle('pl-root',t==='league')}catch(e){}
+  try{document.body.classList.toggle('ucl-cup-bg',t==='cup');document.body.classList.toggle('wc-bg',t==='wc');document.body.classList.toggle('sup-bg',t==='supercup');document.documentElement.classList.toggle('sup-root',t==='supercup');document.documentElement.classList.toggle('wc-root',t==='wc');document.body.classList.toggle('pl-bg',t==='league');document.documentElement.classList.toggle('pl-root',t==='league')}catch(e){}
   Object.keys(RENDER).forEach(function(n){$('#p-'+n).hidden=n!==t});
   if(gateState==='app'){renderHeader();renderTab()}
   try{window.scrollTo(0,0)}catch(e){}
@@ -931,7 +931,7 @@ function trophyBadge(n,lg){
 }
 function cabinetHTML(n){
   var c=trophyCounts(n);
-  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span class="cabwc"><img src="icons/league-cup.webp" alt="" aria-hidden="true"> الدوري <b class="num">'+c.league+'</b></span><span>السوبر الصيادي <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
+  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span class="cabwc"><img src="icons/league-cup.webp" alt="" aria-hidden="true"> الدوري <b class="num">'+c.league+'</b></span><span class="cabwc"><img class="cabsup" src="icons/sup-icon.webp" alt="" aria-hidden="true"> السوبر الصيادي <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
 }
 
 /* ---------- super cup ---------- */
@@ -968,9 +968,11 @@ function superMatchHTML(x,m){
 }
 RENDER.supercup=function(){
   var el=$('#superBody'),cap=capture(el),m=superModel(),ls=lastSeason(),mg=can('cupManage'),h='';
+  var lastSup=S.supers.slice().sort(function(a,b){return (b.at||0)-(a.at||0)})[0];
+  h+='<div class="suphero"><img class="supposter" src="icons/sup-cup.webp" alt="" aria-hidden="true"><div class="supcap"><h2 class="cht">'+(lastSup?esc(lastSup.name):'بانتظار أول بطل')+'</h2><p class="chs">'+(lastSup?'بطل آخر نسخة · '+S.supers.length+' نسخة سابقة':'النسخة الأولى لسا ما انتهت')+'</p></div></div>';
   h+='<div class="card"><p class="hint" style="margin:0">قبل بداية كل موسم جديد: أول 4 مراكز بالموسم اللي خلص يلعبون. الأول ضد الرابع، والثاني ضد الثالث، والفائزان بالنهائي.</p></div>';
   if(m){
-    if(m.champion)h+='<div class="card win supwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس السوبر الصيادي رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
+    if(m.champion)h+='<div class="card win supwin"><img class="supwinimg" src="icons/sup-icon.webp" alt="" aria-hidden="true"><p class="eyebrow">بطل كأس السوبر الصيادي رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
     h+='<p class="hint" style="margin:0 0 4px">من الموسم '+esc(m.season)+'</p>';
     h+='<h3 class="rh">نصف النهائي</h3><div class="ms">'+superMatchHTML(m.rounds[0],m)+superMatchHTML(m.rounds[1],m)+'</div>';
     h+='<h3 class="rh">النهائي</h3><div class="ms">'+superMatchHTML(m.rounds[2],m)+'</div>';
