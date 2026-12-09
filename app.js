@@ -356,6 +356,10 @@ RENDER.league=function(){
   var as=activeSeason(),mg=can('season'),h='';
   var lastS=S.seasons.slice().sort(function(a,b){return (b.n||0)-(a.n||0)})[0],lastWn=lastS&&lastS.table&&lastS.table[0];
   if(lastWn)h+='<div class="cuphero lgchamp"><div class="halo"></div><img class="cupbig" src="icons/league-cup.webp" alt="" aria-hidden="true"><h2 class="cht">'+esc(lastWn.n)+'</h2><p class="chs">بطل الدوري · الموسم '+lastS.n+' ('+lastWn.pts+' نقطة)</p></div>';
+  if(!lastWn){
+    var ld=null;try{if(as){var lt=leagueTable(as.startedAt,Date.now()+1);ld=lt&&lt[0]}}catch(e){}
+    h+='<div class="cuphero lgchamp"><div class="halo"></div><img class="cupbig" src="icons/league-cup.webp" alt="" aria-hidden="true"><h2 class="cht">'+(ld?esc(ld.n):'كأس الدوري')+'</h2><p class="chs">'+(ld?'المتصدر حالياً · الموسم '+as.n+' ('+ld.pts+' نقطة)':'بانتظار أول بطل للدوري')+'</p></div>';
+  }
   if(as){
     var now=Date.now()+1,ms=leagueMatches(as.startedAt,now),d='';
     try{d=new Date(as.startedAt).toLocaleDateString(LOC,{day:'numeric',month:'long',timeZone:TZ})}catch(e){}
