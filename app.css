@@ -631,7 +631,7 @@ body.wc-bg .me-btn{border-color:var(--wc-g)}
 .wcdesc{margin:0 0 10px;font-size:13px;line-height:1.6;color:#fff}
 .wcpill{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(180deg,#f5e0a3,#d8a852);color:#3a0320;font-weight:800;font-size:12px}
 .wch-f{margin:0;flex:none;width:96px;text-align:center}
-.wctro{display:block;width:84px;height:auto;margin:0 auto;padding:6px;border-radius:6px;background:radial-gradient(circle,rgba(255,214,120,.35),transparent 70%);filter:drop-shadow(0 4px 12px rgba(255,190,60,.55))}
+.wctro{display:block;width:70px;height:auto;margin:0 auto;filter:drop-shadow(0 4px 12px rgba(255,190,60,.55))}
 .wch-f figcaption{margin-top:2px;font-weight:800;color:var(--wc-g2,#f5e0a3);font-size:14px}
 /* groups */
 body.wc-bg #p-wc .card{background:rgba(86,4,44,.35);border:1px solid rgba(216,168,82,.5);box-shadow:none}

@@ -1078,7 +1078,7 @@ function wcKoHTML(x,m,mg){
 }
 RENDER.wc=function(){
   var el=$('#wcBody'),cap=capture(el),m=wcModel(),mg=wcMg(),h='';
-  h+='<div class="wchero3"><div class="wch-t"><h2 class="wctitle">كأس العالم <span aria-hidden="true">🏆</span></h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p><span class="wcpill">موعد الانطلاق • الخميس القادم</span></div><figure class="wch-f"><img class="wctro" src="icons/world-cup.svg" alt=""><figcaption>كأس العالم</figcaption></figure></div>';
+  h+='<div class="wchero3"><div class="wch-t"><h2 class="wctitle">كأس العالم <span aria-hidden="true">🏆</span></h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p><span class="wcpill">موعد الانطلاق • الخميس القادم</span></div><figure class="wch-f"><img class="wctro" src="icons/world-cup.webp" alt=""><figcaption>كأس العالم</figcaption></figure></div>';
   if(m){
     if(m.champion)h+='<div class="card win wcwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس العالم رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
     h+='<div class="wcgs'+(wcFresh&&Date.now()-wcFresh<20000?' fresh':'')+'">'+m.groups.map(function(g){return wcGroupHTML(g,m,mg)}).join('')+'</div>';
