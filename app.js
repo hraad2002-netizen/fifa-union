@@ -215,8 +215,9 @@ function tableHTML(rows){
   return '<div class="tbl-wrap"><table class="lt"><thead><tr><th class="pl">اللاعب</th><th>نقاط</th><th>لعب</th><th>له</th><th>عليه</th><th>فرق</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>كأس</th></tr></thead><tbody>'+
     rows.map(function(r,i){
       var gd=r.gf-r.ga;
-      return '<tr'+(i===0&&r.p>0?' class="first"':'')+'><td class="pl"><span class="muted num">'+(i+1)+'</span> '+avatar(r.n)+'<span class="ln">'+esc(r.n)+'</span>'+(top>0&&r.gf===top?'<span class="star" title="الهداف" aria-label="الهداف">★</span>':'')+(function(){var t=(i<ne?'<span class="tier elite">نخبة</span>':'')+(i>=nr-nj?'<span class="tier">ناشئين</span>':'')+(r.fz>0?'<span class="tier fz">مجمّد '+r.fz+'</span>':'');return t?'<div class="tiers">'+t+'</div>':''})()+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.gf+'</td><td class="num">'+r.ga+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+r.t+'</td></tr>';
-    }).join('')+'</tbody></table></div>'+(ne||nj?'<p class="hint" style="margin-top:-4px">نخبة: أول '+ne+' مراكز · ناشئين: آخر '+nj+' مراكز.</p>':'');
+      var rc=(i===0&&r.p>0?'first ':'')+(i<ne?'el ':'')+(i>=nr-nj?'jr ':'');
+      return '<tr'+(rc?' class="'+rc.trim()+'"':'')+'><td class="pl"><span class="rk"><span class="muted num">'+(i+1)+'</span>'+(i===0&&r.p>0?'<span class="crown" aria-hidden="true">♛</span>':'')+'</span> '+avatar(r.n)+'<span class="ln">'+esc(r.n)+'</span>'+(top>0&&r.gf===top?'<span class="star" title="الهداف" aria-label="الهداف">★</span>':'')+(function(){var t=(i<ne?'<span class="tier elite">نخبة</span>':'')+(i>=nr-nj?'<span class="tier">ناشئين</span>':'')+(r.fz>0?'<span class="tier fz">مجمّد '+r.fz+'</span>':'');return t?'<div class="tiers">'+t+'</div>':''})()+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.gf+'</td><td class="num">'+r.ga+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+r.t+'</td></tr>';
+    }).join('')+'</tbody></table></div>'+(ne||nj?'<p class="hint plnote" style="margin-top:-4px"><span class="hs" aria-hidden="true">★</span> نخبة: أول '+ne+' مراكز • ناشئين: آخر '+nj+' مراكز.</p>':'');
 }
 /* ---------- stats & head-to-head ---------- */
 var stSel={p:'',a:'',b:''};
@@ -578,7 +579,7 @@ function showTab(t){
   if(!RENDER[t])t='news';
   if(t==='admin'&&!canManage())t='me';
   tab=t;lastLeaf[groupOf(t).k]=t;
-  try{document.body.classList.toggle('ucl-cup-bg',t==='cup')}catch(e){}
+  try{document.body.classList.toggle('ucl-cup-bg',t==='cup');document.body.classList.toggle('pl-bg',t==='league');document.documentElement.classList.toggle('pl-root',t==='league')}catch(e){}
   Object.keys(RENDER).forEach(function(n){$('#p-'+n).hidden=n!==t});
   if(gateState==='app'){renderHeader();renderTab()}
   try{window.scrollTo(0,0)}catch(e){}
