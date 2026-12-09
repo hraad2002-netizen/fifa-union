@@ -669,3 +669,20 @@ body.wc-bg .wcp{border-color:rgba(216,168,82,.55);background:rgba(86,4,44,.4);co
 body.wc-bg .wcp.on{border-color:#f5e0a3;background:rgba(216,168,82,.22)}
 body.wc-bg .wck{color:#f5e0a3}
 body.wc-bg .wcwin{border-color:#f5e0a3!important;box-shadow:0 0 26px rgba(216,168,82,.4)!important}
+
+/* World Cup: hide the global starry backdrop, champion hero, title/cabinet trophy */
+:root.wc-root{background:linear-gradient(180deg,#220212,#35031b) fixed #220212}
+:root.wc-root:not([data-skin])::before,:root.wc-root:not([data-skin])::after{display:none}
+body.wc-bg{background:transparent}
+.wctit{height:1.35em;width:auto;vertical-align:-.22em;margin-inline-start:4px;-webkit-text-fill-color:initial;filter:drop-shadow(0 2px 6px rgba(255,190,60,.55))}
+.cabwc{display:inline-flex;align-items:center;gap:5px}
+.cabwc img{height:1.5em;width:auto}
+body.wc-bg .cab span{background:rgba(216,168,82,.16);color:#f5e0a3}
+.wcchamp{border-color:rgba(216,168,82,.65)!important;background:radial-gradient(70% 45% at 50% 108%,rgba(216,168,82,.35),transparent 70%),linear-gradient(180deg,rgba(86,4,44,.95),rgba(40,2,21,.95))!important;margin-top:14px}
+.wcchamp .halo{background:repeating-conic-gradient(from 0deg,rgba(245,224,163,.14) 0 5deg,transparent 5deg 14deg)}
+.wcchamp .cupbig{filter:drop-shadow(0 10px 18px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(255,200,80,.5))}
+.wcchamp .cht{background:linear-gradient(180deg,#fff2c2,#d8a852 70%,#a8741c);-webkit-background-clip:text;background-clip:text}
+.wcchamp .chs{color:#ffd2e5}
+body.wc-bg .cupwin{background:radial-gradient(70% 60% at 50% 0,rgba(216,168,82,.28),transparent 70%),rgba(86,4,44,.5)}
+body.wc-bg .cupwinimg{height:120px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,200,80,.5))}
+body.wc-bg .cupwin .eyebrow{color:#d8a852}

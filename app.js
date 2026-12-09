@@ -579,7 +579,7 @@ function showTab(t){
   if(!RENDER[t])t='news';
   if(t==='admin'&&!canManage())t='me';
   tab=t;lastLeaf[groupOf(t).k]=t;
-  try{document.body.classList.toggle('ucl-cup-bg',t==='cup');document.body.classList.toggle('wc-bg',t==='wc');document.body.classList.toggle('pl-bg',t==='league');document.documentElement.classList.toggle('pl-root',t==='league')}catch(e){}
+  try{document.body.classList.toggle('ucl-cup-bg',t==='cup');document.body.classList.toggle('wc-bg',t==='wc');document.documentElement.classList.toggle('wc-root',t==='wc');document.body.classList.toggle('pl-bg',t==='league');document.documentElement.classList.toggle('pl-root',t==='league')}catch(e){}
   Object.keys(RENDER).forEach(function(n){$('#p-'+n).hidden=n!==t});
   if(gateState==='app'){renderHeader();renderTab()}
   try{window.scrollTo(0,0)}catch(e){}
@@ -924,7 +924,7 @@ function trophyBadge(n,lg){
 }
 function cabinetHTML(n){
   var c=trophyCounts(n);
-  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span>الدوري <b class="num">'+c.league+'</b></span><span>السوبر <b class="num">'+c.sup+'</b></span><span>كأس العالم <b class="num">'+c.wc+'</b></span></div>';
+  return '<div class="cab"><span>دوري أبطال الخميس <b class="num">'+c.cup+'</b></span><span>الدوري <b class="num">'+c.league+'</b></span><span>السوبر <b class="num">'+c.sup+'</b></span><span class="cabwc"><img src="icons/world-cup.webp" alt="" aria-hidden="true"> كأس العالم <b class="num">'+c.wc+'</b></span></div>';
 }
 
 /* ---------- super cup ---------- */
@@ -1078,9 +1078,11 @@ function wcKoHTML(x,m,mg){
 }
 RENDER.wc=function(){
   var el=$('#wcBody'),cap=capture(el),m=wcModel(),mg=wcMg(),h='';
-  h+='<div class="wchero3"><div class="wch-t"><h2 class="wctitle">كأس العالم <span aria-hidden="true">🏆</span></h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p><span class="wcpill">موعد الانطلاق • الخميس القادم</span></div><figure class="wch-f"><img class="wctro" src="icons/world-cup.webp" alt=""><figcaption>كأس العالم</figcaption></figure></div>';
+  h+='<div class="wchero3"><div class="wch-t"><h2 class="wctitle">كأس العالم <img class="wctit" src="icons/world-cup.webp" alt=""></h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p><span class="wcpill">موعد الانطلاق • الخميس القادم</span></div><figure class="wch-f"><img class="wctro" src="icons/world-cup.webp" alt=""><figcaption>كأس العالم</figcaption></figure></div>';
+  var lastW=S.wcChamps.slice().sort(function(a,b){return (b.at||0)-(a.at||0)})[0];
+  if(lastW)h+='<div class="cuphero wcchamp"><div class="halo"></div><img class="cupbig" src="icons/world-cup.webp" alt="" aria-hidden="true"><h2 class="cht">'+esc(lastW.name)+'</h2><p class="chs">بطل آخر نسخة · '+S.wcChamps.length+' نسخة سابقة</p></div>';
   if(m){
-    if(m.champion)h+='<div class="card win wcwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس العالم رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
+    if(m.champion)h+='<div class="card win cupwin wcwin"><img class="cupwinimg" src="icons/world-cup.webp" alt="" aria-hidden="true"><p class="eyebrow">بطل كأس العالم رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
     h+='<div class="wcgs'+(wcFresh&&Date.now()-wcFresh<20000?' fresh':'')+'">'+m.groups.map(function(g){return wcGroupHTML(g,m,mg)}).join('')+'</div>';
     h+='<h3 class="rh">نصف النهائي</h3><div class="ms">'+wcKoHTML(m.rounds[0],m,mg)+wcKoHTML(m.rounds[1],m,mg)+'</div>';
     h+='<h3 class="rh">النهائي</h3><div class="ms">'+wcKoHTML(m.rounds[2],m,mg)+'</div>';
