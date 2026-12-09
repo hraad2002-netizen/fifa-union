@@ -1047,15 +1047,15 @@ function wcModel(){
   return {id:c.id,n:c.n||1,groups:groups,gdone:gdone,ko:!!(sf1.res||sf2.res||f.res),rounds:[sf1,sf2,f],champion:f.w};
 }
 function wcGroupHTML(g,m,mg){
-  var h='<div class="card wcg"><h3 class="rh" style="margin-top:0">المجموعة '+g.g+'</h3><div class="tbl-wrap" style="margin:8px 0 10px"><table class="lt wct"><thead><tr><th class="pl">اللاعب</th><th>نقاط</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>فرق</th></tr></thead><tbody>'+
+  var h='<div class="card wcg"><h3 class="rh wcgh" style="margin-top:0"><i aria-hidden="true">◈</i> المجموعة '+g.g+' <i aria-hidden="true">◈</i></h3><div class="tbl-wrap" style="margin:8px 0 10px"><table class="lt wct"><thead><tr><th class="pl">اللاعب</th><th>نقاط</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>فرق</th></tr></thead><tbody>'+
     g.rows.map(function(r,i){var gd=r.gf-r.ga;
-      return '<tr class="'+(i<2?'el':'')+'"><td class="pl"><span class="muted num">'+(i+1)+'</span> '+nameTag(r.n)+(i<2&&g.done?'<span class="tier elite">متأهل</span>':'')+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td></tr>';
+      return '<tr class="'+(i<2?'el':'')+'"><td class="pl"><span class="muted num">'+(i+1)+'</span> '+nameTag(r.n)+(i<2?'<span class="tier elite">نخبة</span>':'')+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td></tr>';
     }).join('')+'</tbody></table></div><ul class="wcl">';
   g.fx.forEach(function(f){
     var rs=f.res;
-    h+='<li class="wcm"><div class="wct2"><span class="p">'+nameTag(f.a)+'</span><b class="num sc">'+(rs?rs.sa+' - '+rs.sb:'ضد')+'</b><span class="p">'+nameTag(f.b)+'</span></div>';
+    h+='<li class="wcm"><div class="wct2"><span class="p">'+nameTag(f.a)+'</span><b class="num sc">'+(rs?rs.sa+' - '+rs.sb:'<i aria-hidden="true">❖</i> ضد <i aria-hidden="true">❖</i>')+'</b><span class="p">'+nameTag(f.b)+'</span></div>';
     if(rs){if(mg&&!m.ko)h+='<button type="button" class="btn ghost sm" data-act="wcclr" data-k="'+f.k+'">مسح النتيجة</button>'}
-    else if(mg)h+='<form class="resForm wcf" data-kind="wc" data-k="'+f.k+'" data-a="'+esc(f.a)+'" data-b="'+esc(f.b)+'" autocomplete="off"><label>'+esc(f.a)+'<input type="number" inputmode="numeric" min="0" max="99" id="wsa_'+f.k+'"></label><label>'+esc(f.b)+'<input type="number" inputmode="numeric" min="0" max="99" id="wsb_'+f.k+'"></label><button class="btn full" type="submit">سجّل</button></form>';
+    else if(mg)h+='<form class="resForm wcf" data-kind="wc" data-k="'+f.k+'" data-a="'+esc(f.a)+'" data-b="'+esc(f.b)+'" autocomplete="off"><label><span class="sr">'+esc(f.a)+'</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="0" id="wsa_'+f.k+'"></label><label><span class="sr">'+esc(f.b)+'</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="0" id="wsb_'+f.k+'"></label><button class="btn full" type="submit">سجّل</button></form>';
     h+='</li>';
   });
   return h+'</ul></div>';
@@ -1078,7 +1078,7 @@ function wcKoHTML(x,m,mg){
 }
 RENDER.wc=function(){
   var el=$('#wcBody'),cap=capture(el),m=wcModel(),mg=wcMg(),h='';
-  h+='<div class="wchero2"><svg class="wctro" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="wcg1" x1="0" x2="1"><stop offset="0" stop-color="#8a5a10"/><stop offset=".35" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#e2a925"/><stop offset="1" stop-color="#7a4d0c"/></linearGradient></defs><circle cx="60" cy="52" r="38" fill="url(#wcg1)"/><path d="M22 52h76M60 14v76M33 28q27 14 54 0M33 76q27-14 54 0" fill="none" stroke="#7a4d0c" stroke-opacity=".55" stroke-width="1.6"/><path d="M38 84q22 10 44 0l-8 52q-14 8-28 0z" fill="url(#wcg1)"/><path d="M44 132h32v14H44z" fill="#14803a"/><path d="M34 146h52l6 26H28z" fill="url(#wcg1)"/><rect x="24" y="172" width="72" height="12" rx="3" fill="url(#wcg1)"/></svg><div class="wchead"><p class="wcsub">اتحاد الفيفا</p><h2 class="wctitle">كأس العالم</h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p></div></div>';
+  h+='<div class="wchero3"><div class="wch-t"><h2 class="wctitle">كأس العالم <span aria-hidden="true">🏆</span></h2><p class="wcdesc">8 لاعبين بقرعة: مجموعتين، كل مجموعة 4. كل لاعب يلعب مباراة ضد كل واحد بمجموعته، وأول اثنين يتأهلون لنصف النهائي ثم النهائي.</p><span class="wcpill">موعد الانطلاق • الخميس القادم</span></div><figure class="wch-f"><img class="wctro" src="icons/world-cup.svg" alt=""><figcaption>كأس العالم</figcaption></figure></div>';
   if(m){
     if(m.champion)h+='<div class="card win wcwin"><svg class="supcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg><p class="eyebrow">بطل كأس العالم رقم '+m.n+'</p><p class="winner">'+nameTag(m.champion)+'</p></div>';
     h+='<div class="wcgs'+(wcFresh&&Date.now()-wcFresh<20000?' fresh':'')+'">'+m.groups.map(function(g){return wcGroupHTML(g,m,mg)}).join('')+'</div>';
