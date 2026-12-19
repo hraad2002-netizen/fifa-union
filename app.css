@@ -788,3 +788,28 @@ body.wc-bg .wct .tier.junior{display:inline-block;margin-inline-start:6px;paddin
 .wri.top1{border-color:#f2c14e;background:linear-gradient(135deg,rgba(242,193,78,.2),transparent 70%)}
 .wri.top2{border-color:#c9d1e6}.wri.top3{border-color:#d08a52}
 .wri.top1 .wrk{color:#f2c14e;font-size:1.4rem}
+
+/* World ranking v2: calm background + clear breakdown */
+:root.rk-root{background:linear-gradient(180deg,#0a1424,#0f1c33 45%,#0b1626) fixed #0a1424}
+:root.rk-root:not([data-skin])::before,:root.rk-root:not([data-skin])::after{display:none}
+body.rk-bg{background:transparent}
+body.rk-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 85% 0,rgba(242,193,78,.12),transparent 70%),radial-gradient(50% 35% at 0 100%,rgba(90,169,255,.1),transparent 70%)}
+body.rk-bg .top{background:rgba(10,20,36,.92)}body.rk-bg .nav{background:rgba(10,20,36,.95)}
+.wrleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 12px;font-size:12px;color:#aab6d3}
+.wrleg span,.wrx span{display:inline-flex;align-items:center;gap:6px}
+.wrleg i,.wrx i{width:9px;height:9px;border-radius:50%;flex:none}
+.wr{gap:12px}
+.wri{padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.04);box-shadow:none}
+.wri.top1{border-color:rgba(242,193,78,.6);background:linear-gradient(135deg,rgba(242,193,78,.16),rgba(255,255,255,.03) 65%)}
+.wri.top2{border-color:rgba(200,210,235,.45)}.wri.top3{border-color:rgba(208,138,82,.5)}
+.wrk{width:30px;height:30px;line-height:30px;border-radius:50%;background:rgba(255,255,255,.07);font-size:.95rem;color:#aab6d3}
+.wri.top1 .wrk{background:#f2c14e;color:#2a1a00}.wri.top2 .wrk{background:#cdd6ea;color:#1b2438}.wri.top3 .wrk{background:#d08a52;color:#2a1405}
+.wrp .av{width:44px;height:44px;flex:none}
+.wrp .av img{width:100%;height:100%;object-fit:cover}
+.wrn b{font-size:1rem}
+.wrs b{font-size:1.4rem;color:#fff}
+.wri.top1 .wrs b{color:#f2c14e}
+.wrb{display:flex;gap:2px;height:7px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.08);margin-top:2px}
+.wrb i{height:100%;min-width:3px}
+.wrx{gap:6px 14px;font-size:12px;color:#c5cee4}
+.wrx b{color:#fff;margin-inline-start:2px}
