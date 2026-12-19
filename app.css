@@ -761,3 +761,30 @@ body.sup-bg #p-supercup .card{background:rgba(8,14,36,.72);border:1px solid rgba
 .wcrd{list-style:none;margin:8px 0 2px;padding:0;text-align:center;color:#f5e0a3;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
 .wcrd::before,.wcrd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,168,82,.7))}
 .wcrd::after{transform:scaleX(-1)}
+
+/* score fix (RTL: first team's goals on its own side) */
+.wct2 .sc{direction:rtl;unicode-bidi:normal}
+/* official qualification / elimination */
+body.wc-bg .wct tr.xd{background:linear-gradient(270deg,rgba(255,59,107,.16),transparent 70%)}
+body.wc-bg .wct tr.xd td.pl{box-shadow:inset -3px 0 0 #ff3b6b}
+body.wc-bg .wct tr.qd td.pl{box-shadow:inset -3px 0 0 #00ff87}
+body.wc-bg .wct .tier.junior{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:6px;background:rgba(255,59,107,.2);color:#ff8fab;border:1px solid rgba(255,59,107,.5);font-size:11px;font-weight:700}
+/* award trophies */
+.awimg{flex:none;height:96px;width:auto;max-width:84px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.aw.ballon .awimg{height:88px}
+/* world ranking */
+.wr{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wri{display:grid;grid-template-columns:34px 1fr auto;gap:6px 10px;align-items:center;padding:12px;border:1px solid var(--line,rgba(128,128,160,.3));border-radius:16px;background:var(--surface,rgba(255,255,255,.04))}
+.wrk{font-weight:800;font-size:1.1rem;text-align:center;color:var(--muted,#9aa3d6)}
+.wrp{display:flex;align-items:center;gap:10px;min-width:0}
+.wrn{display:grid;min-width:0}.wrn b{overflow-wrap:anywhere}
+.wrm{font-size:11.5px;color:var(--muted,#9aa3d6)}
+.wrs{text-align:center;line-height:1.1}.wrs b{display:block;font-size:1.35rem;color:#f2c14e}.wrs span{font-size:11px;color:var(--muted,#9aa3d6)}
+.wrb{grid-column:1/-1;height:5px;border-radius:5px;background:rgba(128,128,160,.2);overflow:hidden}
+.wrb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f2c14e,#ffe08a)}
+.wrx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted,#9aa3d6)}
+.wrx b{color:inherit;font-weight:700;margin-inline-start:3px}
+.wrx .wrc{color:#f2c14e;font-weight:700}
+.wri.top1{border-color:#f2c14e;background:linear-gradient(135deg,rgba(242,193,78,.2),transparent 70%)}
+.wri.top2{border-color:#c9d1e6}.wri.top3{border-color:#d08a52}
+.wri.top1 .wrk{color:#f2c14e;font-size:1.4rem}

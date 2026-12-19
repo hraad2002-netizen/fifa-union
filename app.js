@@ -29,8 +29,8 @@ var GROUPS=[
   {k:'court',t:'القاضي',i:'gavel',leaves:['court']},
   {k:'more',t:'المزيد',i:'menu',leaves:['me','cards','stats','hall','admin']}
 ];
-var LEAF_T={news:'أخبار الاتحاد',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر الصيادي',wc:'كأس العالم',court:'قاضي الاتحاد',cards:'بطاقات الاتحاد',stats:'إحصائيات ومواجهات',hall:'قاعة المشاهير',league:'دوري الموسم',admin:'الإدارة',me:'ملفي'};
-var LEAF_S={league:'الدوري',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر الصيادي',wc:'كأس العالم',me:'ملفي',cards:'البطاقات',stats:'الإحصائيات',hall:'القاعة',admin:'الإدارة'};
+var LEAF_T={news:'أخبار الاتحاد',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر الصيادي',wc:'كأس العالم',court:'قاضي الاتحاد',cards:'التصنيف العالمي',stats:'إحصائيات ومواجهات',hall:'قاعة المشاهير',league:'دوري الموسم',admin:'الإدارة',me:'ملفي'};
+var LEAF_S={league:'الدوري',draw:'القرعة',cup:'دوري أبطال الخميس',awards:'جوائز الموسم',supercup:'كأس السوبر الصيادي',wc:'كأس العالم',me:'ملفي',cards:'التصنيف العالمي',stats:'الإحصائيات',hall:'القاعة',admin:'الإدارة'};
 
 var S={sanctions:[],ousted:null,members:[],manual:[],players:[],photoBy:{},roles:{},perms:{},draw:null,config:null,president:null,eVotes:[],superCur:null,superRes:[],supers:[],wcCur:null,wcChamps:[],awards:[],bVotes:[],cup:null,cupRes:[],champs:[],terms:[],posts:[],likes:[],replies:[],cases:[],caseVotes:[],season:null,seasons:[],dayRes:[]};
 var db=null,auth=null,uid=null,canWrite=true,signing=false,configMissing=false,authMode='login',booted=false,plLoaded=false,rolesLoaded=false,claimed=false;
@@ -255,9 +255,9 @@ RENDER.stats=function(){
     var f=m.a===p?m.sa:m.sb,x=m.a===p?m.sb:m.sa;n++;gf+=f;ga+=x;
     if(f>x)w++;else if(f<x)l++;else d++;
   });
-  var tc=trophyCounts(p),ac=awardCounts(p),rt=ratingOf(p);
+  var tc=trophyCounts(p),ac=awardCounts(p),rk=rankOf(p);
   var h='<div class="card"><h3>ملف اللاعب</h3><select id="stP" aria-label="اللاعب">'+opts(p)+'</select>'+(titlesOf(p).length?'<p style="margin:10px 0 0">'+titleTags(p)+'</p>':'')+
-    '<p style="margin:12px 0 0">'+trophyBadge(p,true)+'</p>'+cabinetHTML(p)+'<div class="sg">'+sgCell(rt.o,'التقييم ('+rt.tier.n+')')+sgCell(ac.ball,'كرة ذهبية')+sgCell(ac.boot+' / '+ac.def,'مهاجم / دفاع')+'</div>'+
+    '<p style="margin:12px 0 0">'+trophyBadge(p,true)+'</p>'+cabinetHTML(p)+'<div class="sg">'+sgCell(rk?'#'+rk.rank:'-','التصنيف العالمي')+sgCell(rk?rk.total:0,'نقاط التصنيف')+sgCell(ac.ball,'كرة ذهبية')+sgCell(ac.boot+' / '+ac.def,'مهاجم / دفاع')+'</div>'+
     '<div class="sg">'+sgCell(n,'مباريات')+sgCell(w+' / '+d+' / '+l,'فوز / تعادل / خسارة')+sgCell(gf+' - '+ga,'له - عليه')+'</div>'+
     '</div>';
   var A=stSel.a,B=stSel.b,hh={a:0,d:0,b:0,ga:0,gb:0},last=[];
@@ -913,6 +913,27 @@ function trophyCounts(n){
   };
 }
 function trophiesOf(n){var c=trophyCounts(n);return c.cup+c.league+c.sup+c.wc}
+function worldRank(){
+  var T={};
+  function g(n){return T[n]||(T[n]={n:n,p:0,gf:0,ga:0,mt:0,wc:0,wcp:0,ti:0,aw:0,total:0})}
+  S.members.forEach(g);
+  function add(n,f,x,w,isWc){var r=g(n),pt=((f>x?3:f===x?1:0)+0.5*f-0.25*x)*w;r.p++;r.gf+=f;r.ga+=x;if(isWc){r.wc+=pt;r.wcp++}else r.mt+=pt}
+  allMatches().forEach(function(m){var w=(m.k==='أبطال'||m.k==='سوبر')?2:1;add(m.a,m.sa,m.sb,w);add(m.b,m.sb,m.sa,w)});
+  wcTours().forEach(function(t){Object.keys(t.stats).forEach(function(n){
+    var s=t.stats[n],r=g(n);
+    r.wc+=5*(3*s.w+s.d+0.5*s.gf-0.25*s.ga)+(WC_STAGE[s.st]||0);r.p+=s.p;r.gf+=s.gf;r.ga+=s.ga;r.wcp+=s.p;
+  })});
+  S.wcChamps.forEach(function(c){if(!c.stats)g(c.name).wc+=WC_STAGE.champion});
+  Object.keys(T).forEach(function(n){
+    var r=T[n],tc=trophyCounts(n),a=awardCounts(n);
+    r.ti=tc.cup*30+tc.league*40+tc.sup*25;r.aw=a.ball*25+a.boot*12+a.def*12;r.tr=tc.cup+tc.league+tc.sup+tc.wc;
+    r.total=Math.round((r.mt+r.wc+r.ti+r.aw)*10)/10;
+  });
+  var list=Object.keys(T).map(function(n){return T[n]}).sort(function(a,b){return b.total-a.total||a.n.localeCompare(b.n,'ar')});
+  list.forEach(function(r,i){r.rank=i+1});
+  return list;
+}
+function rankOf(n){var l=worldRank();for(var i=0;i<l.length;i++)if(l[i].n===n)return l[i];return null}
 function awardCounts(n){
   var o={ball:0,boot:0,def:0};
   S.awards.forEach(function(a){
@@ -1062,9 +1083,10 @@ function wcRR(n){
 var wcSel={},wcFresh=0;
 function wcMg(){return !!uid&&registered()&&canWrite&&myRole()==='captain'}
 function wcSelected(n,i){return wcSel[n]===undefined?i<8:!!wcSel[n]}
-function wcCand(){return S.members.slice().sort(function(a,b){return ratingOf(b).o-ratingOf(a).o||a.localeCompare(b,'ar')})}
-function wcModel(){
-  var c=S.wcCur;if(!c||!c.groups||!c.groups.A||c.groups.A.length<3)return null;
+function wcCand(){var rk={};worldRank().forEach(function(r){rk[r.n]=r.total});return S.members.slice().sort(function(a,b){return (rk[b]||0)-(rk[a]||0)||a.localeCompare(b,'ar')})}
+function wcModel(){return wcModelOf(S.wcCur)}
+function wcModelOf(c){
+  if(!c||!c.groups||!c.groups.A||c.groups.A.length<3)return null;
   var one=!c.groups.B;if(!one&&(c.groups.A.length<4||c.groups.B.length<3))return null;
   var res=c.res||{},ko=c.ko||{};
   var groups=(one?['A']:['A','B']).map(function(g){
@@ -1077,7 +1099,14 @@ function wcModel(){
       return {k:k,a:a,b:b,res:rs,rd:pr[2]||0};
     });
     rows.sort(function(x,y){return y.pts-x.pts||(y.gf-y.ga)-(x.gf-x.ga)||y.gf-x.gf||x.n.localeCompare(y.n,'ar')});
-    return {g:g,rows:rows,fx:fx,done:fx.every(function(f){return f.res})};
+    var Q=one?4:2,done=fx.every(function(f){return f.res});
+    rows.forEach(function(r){r.rem=fx.filter(function(f){return !f.res&&(f.a===r.n||f.b===r.n)}).length;r.max=r.pts+3*r.rem});
+    rows.forEach(function(r,i){
+      if(done){r.qd=i<Q;r.xd=i>=Q;return}
+      var above=rows.filter(function(o){return o!==r&&o.max>=r.pts}).length,sure=rows.filter(function(o){return o!==r&&o.pts>r.max}).length;
+      r.qd=above<Q;r.xd=sure>=Q;
+    });
+    return {g:g,rows:rows,fx:fx,done:done};
   });
   var gdone=groups.every(function(g){return g.done}),A=groups[0].rows,B=one?A:groups[1].rows;
   function mk(st,a,b){var rs=ko[st],ok=!!(a&&b&&rs&&rs.a===a&&rs.b===b);return {st:st,a:a||null,b:b||null,res:ok?rs:null,w:ok?rs.w:null}}
@@ -1087,19 +1116,40 @@ function wcModel(){
 function wcGroupHTML(g,m,mg){
   var h='<div class="card wcg"><h3 class="rh wcgh" style="margin-top:0"><i aria-hidden="true">◈</i> '+(m.one?'مرحلة المجموعة':'المجموعة '+g.g)+' <i aria-hidden="true">◈</i></h3><div class="tbl-wrap" style="margin:8px 0 10px"><table class="lt wct"><thead><tr><th class="pl">اللاعب</th><th>نقاط</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>فرق</th></tr></thead><tbody>'+
     g.rows.map(function(r,i){var gd=r.gf-r.ga;
-      return '<tr class="'+(i<m.q?'el':'')+'"><td class="pl"><span class="muted num">'+(i+1)+'</span> '+nameTag(r.n)+(i<m.q?'<span class="tier elite">'+(m.one?'متأهل':'نخبة')+'</span>':'')+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td></tr>';
+      return '<tr class="'+(i<m.q?'el':'')+(r.qd?' qd':'')+(r.xd?' xd':'')+'"><td class="pl"><span class="muted num">'+(i+1)+'</span> '+nameTag(r.n)+(r.qd?'<span class="tier elite">متأهل رسمياً</span>':r.xd?'<span class="tier junior">هبط رسمياً</span>':'')+'</td><td class="num pts">'+r.pts+'</td><td class="num">'+r.p+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td><td class="num">'+(gd>0?'+':'')+gd+'</td></tr>';
     }).join('')+'</tbody></table></div><ul class="wcl">';
   var lastRd=-1;
   g.fx.forEach(function(f){
     var rs=f.res;
     if(m.one&&f.rd!==lastRd){lastRd=f.rd;h+='<li class="wcrd">الجولة '+f.rd+'</li>'}
-    h+='<li class="wcm"><div class="wct2"><span class="p">'+nameTag(f.a)+'</span><b class="num sc">'+(rs?rs.sa+' - '+rs.sb:'<i aria-hidden="true">❖</i> ضد <i aria-hidden="true">❖</i>')+'</b><span class="p">'+nameTag(f.b)+'</span></div>';
+    h+='<li class="wcm"><div class="wct2"><span class="p">'+nameTag(f.a)+'</span><b class="num sc">'+(rs?rs.sb+' - '+rs.sa:'<i aria-hidden="true">❖</i> ضد <i aria-hidden="true">❖</i>')+'</b><span class="p">'+nameTag(f.b)+'</span></div>';
     if(rs){if(mg&&!m.ko)h+='<button type="button" class="btn ghost sm" data-act="wcclr" data-k="'+f.k+'">مسح النتيجة</button>'}
     else if(mg)h+='<form class="resForm wcf" data-kind="wc" data-k="'+f.k+'" data-a="'+esc(f.a)+'" data-b="'+esc(f.b)+'" autocomplete="off"><label><span class="sr">'+esc(f.a)+'</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="0" id="wsa_'+f.k+'"></label><label><span class="sr">'+esc(f.b)+'</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="0" id="wsb_'+f.k+'"></label><button class="btn full" type="submit">سجّل</button></form>';
     h+='</li>';
   });
   return h+'</ul></div>';
 }
+function wcSummary(m){
+  var s={};
+  m.groups.forEach(function(g){g.rows.forEach(function(r,i){s[r.n]={p:r.p,w:r.w,d:r.d,l:r.l,gf:r.gf,ga:r.ga,st:i<m.q?(m.gdone?'ko':'group'):'group'}})});
+  m.rounds.forEach(function(x,i){
+    [x.a,x.b].forEach(function(n){if(n&&s[n]){if(i<2&&s[n].st!=='champion'&&s[n].st!=='final')s[n].st='semi';if(i===2)s[n].st='final'}});
+    if(!x.res)return;
+    [x.a,x.b].forEach(function(n){
+      var t=s[n],mine=n===x.a?x.res.sa:x.res.sb,opp=n===x.a?x.res.sb:x.res.sa;
+      t.p++;t.gf+=mine;t.ga+=opp;if(x.res.w===n)t.w++;else t.l++;
+    });
+  });
+  if(m.champion&&s[m.champion])s[m.champion].st='champion';
+  return s;
+}
+function wcTours(){
+  var t=S.wcChamps.filter(function(c){return c.stats}).map(function(c){return {at:c.at||0,stats:c.stats}});
+  var m=wcModel();
+  if(m&&!S.wcChamps.some(function(c){return c.id==='wc_'+m.id}))t.push({at:(S.wcCur&&S.wcCur.at)||Date.now(),stats:wcSummary(m)});
+  return t;
+}
+var WC_STAGE={champion:120,final:45,semi:20,ko:10,group:0};
 function wcSlot(n,sc,w,l,ph,src){
   var cls='wbs'+(n?'':' wait')+(w?' win':'')+(l?' lose':'');
   return '<div class="'+cls+'"><span class="wbn">'+(n?nameTag(n):esc(ph))+(n&&src?' <i class="wbsrc">'+src+'</i>':'')+'</span><b class="num">'+(sc===null||sc===undefined?'—':sc)+'</b></div>';
@@ -1194,7 +1244,8 @@ function saveWcKo(f){
     await wcSave(c);
     if(st==='f'){
       var city=pickCity(S.champs.concat(S.supers,S.wcChamps));
-      await db.doc('supers/wc_'+id).set({name:w,n:n,kind:'wc',city:city,at:Date.now()});
+      var mf=wcModelOf(c);
+      await db.doc('supers/wc_'+id).set({name:w,n:n,kind:'wc',city:city,at:Date.now(),stats:mf?wcSummary(mf):{}});
       await postSys('بطل كأس العالم رقم '+n+': '+w+'. مبروك!');
     }
     toast('انحفظت النتيجة');
@@ -1219,11 +1270,25 @@ function resetWc(){
 function awardOf(sid){for(var i=0;i<S.awards.length;i++)if(S.awards[i].id===sid)return S.awards[i];return null}
 function bCounts(sid){var m={};S.bVotes.forEach(function(v){if(v.sid===sid&&v.pick)m[v.pick]=(m[v.pick]||0)+1});return m}
 function myB(sid){for(var i=0;i<S.bVotes.length;i++){var v=S.bVotes[i];if(v.sid===sid&&v.uid===uid)return v}return null}
+function wcSeasonAgg(sea){
+  var o={};
+  wcTours().forEach(function(t){
+    if(t.at<sea.start||t.at>sea.end)return;
+    Object.keys(t.stats).forEach(function(n){
+      var s=t.stats[n],r=o[n]||(o[n]={p:0,w:0,d:0,l:0,gf:0,ga:0,bonus:0});
+      r.p+=s.p;r.w+=s.w;r.d+=s.d;r.l+=s.l;r.gf+=s.gf;r.ga+=s.ga;r.bonus+=({champion:60,final:25,semi:12,ko:5})[s.st]||0;
+    });
+  });
+  return o;
+}
 function seasonRace(sea){
-  var rows=(sea.table||[]).filter(function(r){return r.p>0}),mx=0;
+  var rows=(sea.table||[]).filter(function(r){return r.p>0}),mx=0,wc=wcSeasonAgg(sea);
   rows.forEach(function(r){if(r.p>mx)mx=r.p});
   var minP=Math.min(3,mx);
-  var st=rows.filter(function(r){return r.p>=minP}).map(function(r){return {n:r.n,p:r.p,gf:r.gf,ga:r.ga,a:r.gf/r.p,d:r.ga/r.p}});
+  var st=rows.filter(function(r){return r.p>=minP}).map(function(r){
+    var w=wc[r.n]||{p:0,gf:0,ga:0},P=r.p+3*w.p;
+    return {n:r.n,p:r.p+w.p,gf:r.gf+w.gf,ga:r.ga+w.ga,a:(r.gf+3*w.gf)/P,d:(r.ga+3*w.ga)/P,wp:w.p};
+  });
   var by=function(x,y){return x.localeCompare(y,'ar')};
   return {
     rows:rows,minP:minP,
@@ -1232,27 +1297,29 @@ function seasonRace(sea){
   };
 }
 function ballonRace(sea){
-  var race=seasonRace(sea),cups={};
+  var race=seasonRace(sea),cups={},wcAgg=wcSeasonAgg(sea);
   S.champs.forEach(function(c){if(c.at>=sea.start&&c.at<=sea.end)cups[c.name]=(cups[c.name]||0)+1});
   S.supers.forEach(function(c){if(c.season===sea.n)cups[c.name]=(cups[c.name]||0)+1});
   var wcs={};S.wcChamps.forEach(function(c){if(c.at>=sea.start&&c.at<=sea.end)wcs[c.name]=(wcs[c.name]||0)+1});
   var rank={};(sea.table||[]).forEach(function(r,i){rank[r.n]=i});
   return race.rows.filter(function(r){return r.p>=race.minP}).map(function(r){
-    var k=cups[r.n]||0,w=wcs[r.n]||0;return {n:r.n,pts:r.pts,cups:k+w,score:r.pts+10*k+15*w,rank:rank[r.n]==null?99:rank[r.n]};
+    var k=cups[r.n]||0,w=wcs[r.n]||0,wa=wcAgg[r.n]||{w:0,d:0,bonus:0},wsc=2*(3*wa.w+wa.d)+wa.bonus;
+    return {n:r.n,pts:r.pts,cups:k+w,wc:wsc,score:r.pts+10*k+wsc,rank:rank[r.n]==null?99:rank[r.n]};
   }).sort(function(x,y){return y.score-x.score||x.rank-y.rank});
 }
 function ballonWinner(sea){
   var r=ballonRace(sea)[0];if(!r)return null;
-  return {name:r.n,pts:r.pts,cups:r.cups,score:r.score};
+  return {name:r.n,pts:r.pts,cups:r.cups,wc:r.wc||0,score:r.score};
 }
 function f1(x){return (Math.round(x*100)/100).toString()}
+function awImg(kind){return '<img class="awimg" src="icons/aw-'+kind+'.webp" alt="" aria-hidden="true">'}
 function awTpl(kind,icon,title,name,line){
-  return '<div class="aw '+kind+'"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#'+icon+'"/></svg><div class="awt"><p class="awk">'+title+'</p>'+
+  return '<div class="aw '+kind+'"><img class="awimg" src="icons/aw-'+kind+'.webp" alt="" aria-hidden="true"><div class="awt"><p class="awk">'+title+'</p>'+
     (name?'<div class="awn">'+avatar(name,'lg')+'<b>'+esc(name)+'</b></div>':'')+'<p class="aws">'+line+'</p></div></div>';
 }
 function awardsBlock(a){
   var h='';
-  h+=a.ballon?awTpl('ballon','ucl-ball','الكرة الذهبية',a.ballon.name,a.ballon.v!=null?a.ballon.v+' صوت من '+a.ballon.t:a.ballon.pts+' نقطة بالدوري · '+a.ballon.cups+' كأس'):awTpl('ballon','ucl-ball','الكرة الذهبية','','ما اكو مباريات كفاية');
+  h+=a.ballon?awTpl('ballon','ucl-ball','الكرة الذهبية',a.ballon.name,a.ballon.v!=null?a.ballon.v+' صوت من '+a.ballon.t:a.ballon.pts+' نقطة بالدوري · '+a.ballon.cups+' كأس'+(a.ballon.wc?' · '+a.ballon.wc+' من كأس العالم':'')):awTpl('ballon','ucl-ball','الكرة الذهبية','','ما اكو مباريات كفاية');
   h+=a.striker?awTpl('striker','ucl-bolt','أفضل مهاجم',a.striker.name,a.striker.gf+' هدف بـ '+a.striker.p+' مباراة · '+f1(a.striker.gf/a.striker.p)+' للمباراة'):awTpl('striker','ucl-bolt','أفضل مهاجم','','ما اكو مباريات كفاية');
   h+=a.defender?awTpl('defender','ucl-shield','أفضل دفاع',a.defender.name,'دخل مرماه '+a.defender.ga+' هدف بـ '+a.defender.p+' مباراة · '+f1(a.defender.ga/a.defender.p)+' للمباراة'):awTpl('defender','ucl-shield','أفضل دفاع','','ما اكو مباريات كفاية');
   return h;
@@ -1272,10 +1339,10 @@ RENDER.awards=function(){
     h+=awardsBlock(aw);
   }else{
     var br=ballonRace(sea);
-    h+='<div class="aw ballon open"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-ball"/></svg><div class="awt"><p class="awk">الكرة الذهبية (تلقائي)</p><p class="aws" style="margin:2px 0 6px">نقاط الدوري + 10 نقاط عن كل كأس (دوري أبطال الخميس والسوبر الصيادي) بالموسم.</p>'+(br.length?raceList(br,function(x){return x.score+' ('+x.pts+' + '+x.cups+' كأس)'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
+    h+='<div class="aw ballon open">'+awImg('ballon')+'<div class="awt"><p class="awk">الكرة الذهبية (تلقائي)</p><p class="aws" style="margin:2px 0 6px">نقاط الدوري + 10 عن كل كأس (دوري أبطال الخميس والسوبر الصيادي) + كأس العالم بوزن كبير: كل مباراة والمركز والبطل.</p>'+(br.length?raceList(br,function(x){return x.score+' ('+x.pts+' + '+x.cups+' كأس)'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     var st=race.strikers[0],df=race.defenders[0];
-    h+='<div class="aw striker"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-bolt"/></svg><div class="awt"><p class="awk">أفضل مهاجم (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأكثر أهداف بالنسبة لمبارياته (من '+race.minP+' مباريات فأكثر)</p>'+(st?raceList(race.strikers,function(x){return f1(x.a)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
-    h+='<div class="aw defender"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-shield"/></svg><div class="awt"><p class="awk">أفضل دفاع (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأقل أهداف تدخل مرماه بالنسبة لمبارياته</p>'+(df?raceList(race.defenders,function(x){return f1(x.d)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
+    h+='<div class="aw striker">'+awImg('striker')+'<div class="awt"><p class="awk">أفضل مهاجم (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأكثر أهداف بالنسبة لمبارياته، وأهداف كأس العالم تحسب 3 أضعاف (من '+race.minP+' مباريات فأكثر)</p>'+(st?raceList(race.strikers,function(x){return f1(x.a)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
+    h+='<div class="aw defender">'+awImg('defender')+'<div class="awt"><p class="awk">أفضل دفاع (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأقل أهداف تدخل مرماه بالنسبة لمبارياته، وكأس العالم يحسب 3 أضعاف</p>'+(df?raceList(race.defenders,function(x){return f1(x.d)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     if(can('elManage'))h+='<div class="card admin-note"><p class="hint">اعتماد الجوائز ينشر الفائزين بالأخبار ويثبتهم بقاعة الشهرة.</p><button type="button" class="btn" data-act="awclose">اعتماد الجوائز وإعلان الفائزين</button></div>';
   }
   var old=S.awards.filter(function(a){return a.sid!==sea.id}).sort(function(a,b){return (b.n||0)-(a.n||0)});
@@ -1479,24 +1546,15 @@ function cardFrame(uid){
 }
 RENDER.cards=function(){
   var el=$('#cardsBody');
-  if(!S.members.length){el.innerHTML='<div class="card"><p class="empty" style="margin:0">لما يسجل اللاعبين أسماءهم تطلع بطاقاتهم هنا.</p></div>';return}
-  var g=stats();
-  var list=S.members.map(function(n){return {n:n,s:g(n),r:ratingOf(n)}}).sort(function(a,b){return b.r.o-a.r.o||a.n.localeCompare(b.n,'ar')});
-  var leg='<div class="tleg">'+TIERS.slice().reverse().map(function(t){return '<span class="tl '+t.k+'"><i></i>'+t.n+' '+(t.k==='red'?'من 110':t.k==='diamond'?'101 - 109':t.k==='bronze'?'تحت 65':t.min+' وأكثر')+'</span>'}).join('')+'</div>';
-  function st(v,l){return '<div class="stt"><b class="num">'+v+'</b><span>'+l+'</span></div>'}
-  el.innerHTML=leg+'<div class="cards">'+list.map(function(c,ci){
-    var s=c.s,r=c.r,ab=awardCounts(c.n);
-    var tr=r.d==null?'':'<span class="trend '+(r.d>0?'up':r.d<0?'dn':'eq')+'">'+(r.d>0?'▲ +'+r.d:r.d<0?'▼ '+r.d:'● 0')+'</span>';
-    var T=r.tier;
-    var tpl=true,tc=trophiesOf(c.n);
-    return '<div class="pcw '+T.k+(tpl?' tpl':'')+'"><article class="pc"><div class="pc-in"></div><i class="pc-ring"></i>'+
-      '<div class="pc-left"><div class="pc-b1"><span class="ovr num'+(String(r.o).length>2?' l3':'')+'">'+r.o+'</span><span class="tname">'+T.n+'</span></div><i class="hl"></i>'+
-      '<div class="pc-b2"><div class="pc-cup'+(tc?(tc>9?' big':''):' z')+'"><img src="'+CUP_IMG+'" alt=""><b class="num">'+tc+'</b></div></div><i class="hl"></i>'+
-      '<div class="pc-b3"><svg class="pc-crest" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 8 11v22c0 17 10 30 24 36 14-6 24-19 24-36V11z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 27l6 4.5-2.3 7h-7.4l-2.3-7z" fill="currentColor"/></svg><span class="pc-st">'+new Array(T.stars+1).join('\u2605')+'</span>'+(titleTag(c.n)||'<span class="ttl">'+T.rib+'</span>')+'</div></div>'+(tr?'<div class="pc-trend">'+tr+'</div>':'')+
-      '<div class="pc-photo'+(/^data:image\/(webp|png)/.test(S.photoBy[c.n]||'')?' cut':'')+'">'+avatar(c.n,'lg')+'</div>'+
-      '<h3 class="fn">'+esc(c.n)+'</h3><i class="fnl"></i>'+
-      '<div class="pc-stats"><div class="fcol">'+st(s.p,'مباريات')+st(s.w,'فوز')+st(s.l,'خسارة')+'</div><div class="fcol">'+st(s.gf,'أهداف')+st(tc,'بطولات')+st(ab.ball,'كرة ذهبية')+'</div></div></article></div>';
-  }).join('')+'</div>';
+  if(!S.members.length){el.innerHTML='<div class="card"><p class="empty" style="margin:0">لما يسجل اللاعبين أسماءهم يطلع التصنيف هنا.</p></div>';return}
+  var list=worldRank(),mx=list[0]?Math.max(list[0].total,1):1;
+  el.innerHTML='<ol class="wr">'+list.map(function(r){
+    var top=r.rank<=3?' top'+r.rank:'';
+    return '<li class="wri'+top+'"><span class="wrk num">'+r.rank+'</span><div class="wrp">'+avatar(r.n,'lg')+'<div class="wrn"><b>'+esc(r.n)+'</b><span class="wrm">'+r.p+' مباراة · '+r.gf+' هدف'+(r.tr?' · '+r.tr+' بطولة':'')+'</span></div></div>'+
+      '<div class="wrs"><b class="num">'+r.total+'</b><span>نقطة</span></div>'+
+      '<div class="wrb"><i style="width:'+Math.max(3,Math.round(r.total/mx*100))+'%"></i></div>'+
+      '<div class="wrx"><span class="wrc">كأس العالم <b class="num">'+Math.round(r.wc)+'</b></span><span>مباريات <b class="num">'+Math.round(r.mt)+'</b></span><span>بطولات <b class="num">'+r.ti+'</b></span><span>جوائز <b class="num">'+r.aw+'</b></span></div></li>';
+  }).join('')+'</ol>';
 };
 
 /* ---------- admin ---------- */
