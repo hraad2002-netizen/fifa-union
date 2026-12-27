@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اتحاد الفيفا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>اتحاد الفيفا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#f2b930"/><stop offset="1" stop-color="#b9770e"/></linearGradient>
+<symbol id="ucl-star" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="rgba(0,0,0,.25)" stroke="url(#gGold)" stroke-width="1.6"/><path d="M12 5.2l1.9 4.2 4.6.5-3.4 3.1 1 4.5L12 15.2 7.9 17.5l1-4.5L5.5 9.9l4.6-.5z" fill="url(#gGold)"/></symbol>
+<symbol id="ucl-cup" viewBox="0 0 64 64">
+<path d="M21 13C5 9 3 35 22 41" fill="none" stroke="#9a5f06" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M43 13C59 9 61 35 42 41" fill="none" stroke="#9a5f06" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M21 13C5 9 3 35 22 41" fill="none" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M43 13C59 9 61 35 42 41" fill="none" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/>
+<path d="M18 5h28v5H18z" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+<path d="M19.5 10h25L42 28c-1 7-5 11-8 13h-4c-3-2-7-6-8-13z" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+<path d="M21 20h22" stroke="#9a5f06" stroke-width="1.2" opacity=".6"/>
+<path d="M25 12c0 9 2 17 6 24" stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M28.5 41h7v7h-7z" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+<ellipse cx="32" cy="50" rx="6" ry="2.6" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+<path d="M22 60l4-8h12l4 8z" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+<rect x="19" y="60" width="26" height="4" rx="1.5" fill="url(#gGold)" stroke="#9a5f06" stroke-width="1"/>
+</symbol>
+<symbol id="ucl-patch" viewBox="0 0 72 84">
+<path d="M36 2l30 10v32c0 18-14 30-30 38C20 74 6 62 6 44V12z" fill="#101a3a" stroke="url(#gGold)" stroke-width="3"/>
+<path d="M36 8l24 8v28c0 14-11 24-24 31C23 68 12 58 12 44V16z" fill="none" stroke="rgba(255,215,94,.45)" stroke-width="1.2"/>
+</symbol>
+<symbol id="ucl-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="url(#gGold)" stroke="#8a5a0a" stroke-width="2"/><path d="M32 18l11 8-4 13H25l-4-13z" fill="#7a4a06" opacity=".85"/><path d="M32 18V5M43 26l14-5M39 39l9 12M25 39l-9 12M21 26L7 21" stroke="#7a4a06" stroke-width="2.2" fill="none" opacity=".75"/><ellipse cx="22" cy="15" rx="8" ry="4" fill="#fff" opacity=".4" transform="rotate(-30 22 15)"/></symbol>
+<symbol id="ucl-bolt" viewBox="0 0 64 64"><path d="M37 3L12 36h16l-4 25 28-35H36z" fill="#fff4d6" stroke="#ffd166" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="ucl-shield" viewBox="0 0 64 64"><path d="M32 4L10 12v18c0 14 9 24 22 30 13-6 22-16 22-30V12z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/><path d="M22 32l7 7 14-15" stroke="#1e3a8a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+
+<div id="app" dir="rtl" lang="ar">
+  <section id="gate" class="gate">
+    <div class="gate-in">
+      <svg class="crest big" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 8 11v22c0 17 10 30 24 36 14-6 24-19 24-36V11z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 12 14 18v15c0 12 7 22 18 27 11-5 18-15 18-27V18z" fill="currentColor" opacity=".12"/><circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 27l6 4.5-2.3 7h-7.4l-2.3-7z" fill="currentColor"/></svg>
+      <h1 class="brand">اتحاد الفيفا</h1>
+      <p class="tag">قرعة، دوري، كأس وقضاء بين الأصدقاء</p>
+      <div id="gateBody"><p class="hint">جاري فتح الاتحاد...</p></div>
+    </div>
+  </section>
+
+  <div id="shell" hidden>
+    <header class="top">
+      <div class="top-in">
+        <div class="logo">
+          <svg class="crest" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 8 11v22c0 17 10 30 24 36 14-6 24-19 24-36V11z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 27l6 4.5-2.3 7h-7.4l-2.3-7z" fill="currentColor"/></svg>
+          <div><div class="brand-s">اتحاد الفيفا</div><div id="pageT" class="page-t"></div></div>
+        </div>
+        <button id="meBtn" type="button" class="me-btn" data-tab="me" aria-label="ملفي"></button>
+      </div>
+      <div id="seg" class="seg" role="tablist" aria-label="أقسام" hidden></div>
+    </header>
+    <div id="banner" class="banner" hidden></div>
+
+    <main>
+      <section id="p-news" class="panel" hidden>
+        <div class="card composer">
+          <div class="cmp-row"><span id="cmpAv"></span><textarea id="postIn" rows="2" maxlength="280" placeholder="شنو الأخبار بالاتحاد؟" aria-label="منشور جديد"></textarea></div>
+          <div class="cmp-foot"><span id="cmpCount" class="muted num">280</span><button id="postBtn" type="button" class="btn sm">نشر</button></div>
+        </div>
+        <div id="feed"></div>
+      </section>
+
+      <section id="p-draw" class="panel" hidden>
+        <h2>اللاعبين <span id="mcount" class="num"></span></h2>
+        <form id="addForm" class="row" autocomplete="off">
+          <input type="text" id="nameIn" maxlength="30" placeholder="اسم لاعب بدون حساب" aria-label="اسم اللاعب">
+          <button class="btn" type="submit">إضافة</button>
+        </form>
+        <div id="members" class="chips"></div>
+        <h2>عجلة القرعة</h2>
+        <p id="drawStatus" class="status"></p>
+        <div class="wheelBox"><div class="pointer"></div><canvas id="wheel" aria-label="عجلة القرعة"></canvas></div>
+        <div class="row center">
+          <button id="spinBtn" type="button" class="btn big"></button>
+          <button id="resetBtn" type="button" class="btn ghost" hidden>مسح القرعة</button>
+        </div>
+        <h2>المباريات</h2>
+        <div id="matches"></div>
+        <div class="row center"><button id="copyBtn" type="button" class="btn ghost" hidden>نسخ الجدول</button></div>
+      </section>
+
+      <section id="p-cup" class="panel" hidden>
+        <h2>دوري أبطال الخميس</h2>
+        <p class="hint">خروج مغلوب: اللي يخسر يطلع واللي يفوز يكمل لين النهائي. اللاعب يسجل نتيجة مباراته بنفسه.</p>
+        <div id="cupBody"></div>
+      </section>
+
+      <section id="p-league" class="panel" hidden>
+        <h2>دوري الموسم</h2>
+        <div id="leagueBody"></div>
+      </section>
+
+
+      <section id="p-awards" class="panel" hidden>
+        <h2 style="margin-top:0">جوائز الموسم</h2>
+        <div id="awBody"></div>
+      </section>
+      <section id="p-supercup" class="panel" hidden>
+        <div id="superBody"></div>
+      </section>
+
+      <section id="p-wc" class="panel" hidden>
+        <div id="wcBody"></div>
+      </section>
+      <section id="p-court" class="panel" hidden>
+        <div id="judgeCard" class="card judge"></div>
+        <div id="sanBox"></div>
+        <div class="row between" style="margin-bottom:12px">
+          <div id="filters" class="filters"></div>
+          <button id="newCaseBtn" type="button" class="btn sm">تقديم شكوى</button>
+        </div>
+        <form id="caseForm" class="card" hidden autocomplete="off">
+          <h3>شكوى جديدة</h3>
+          <label for="cDef">المشتكى عليه</label>
+          <select id="cDef"></select>
+          <label for="cTitle">عنوان الشكوى</label>
+          <input type="text" id="cTitle" maxlength="80" placeholder="مثال: فصل النت وانا فايز">
+          <label for="cBody">التفاصيل</label>
+          <textarea id="cBody" rows="4" maxlength="500" placeholder="اشرح شنو صار"></textarea>
+          <div class="row" style="margin-top:12px"><button class="btn" type="submit">رفع الشكوى</button><button class="btn ghost" type="button" data-act="cancelcase">إلغاء</button></div>
+        </form>
+        <div id="cases"></div>
+      </section>
+
+      <section id="p-cards" class="panel" hidden>
+        <h2>التصنيف العالمي</h2>
+        <p class="hint">نقاط كل لاعب من كل البطولات. كأس العالم أقوى تأثير، وكل لون بالشريط يبين من وين جاءت النقاط.</p>
+        <div id="cardsBody"></div>
+      </section>
+
+      <section id="p-stats" class="panel" hidden>
+        <h2>الإحصائيات والمواجهات</h2>
+        <div id="statsBody"></div>
+      </section>
+
+      <section id="p-hall" class="panel" hidden>
+        <h2>قاعة المشاهير</h2>
+        <div id="hallBody"></div>
+        <p class="hint" style="text-align:center;opacity:.55;margin-top:18px">رقم النسخة: 7-12-ج</p>
+      </section>
+
+      <section id="p-admin" class="panel" hidden>
+        <h2>الإدارة</h2>
+        <div id="adminBody"></div>
+      </section>
+
+      <section id="p-me" class="panel" hidden>
+        <h2>ملفي</h2>
+        <div id="meBody"></div>
+        <input type="file" id="photoIn" accept="image/*" hidden>
+      </section>
+    </main>
+
+    <nav class="nav" aria-label="التنقل الرئيسي"><div id="navIn" class="nav-in"></div></nav>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+
+<div id="inst" class="inst" hidden role="region" aria-label="تثبيت التطبيق"><b>ثبّت اتحاد الفيفا على شاشتك</b><button id="instGo" type="button" class="btn">تثبيت</button><button id="instX" type="button" class="x" aria-label="إغلاق">×</button><p id="instHow" class="how" hidden></p></div>
+<script>
+(function(){
+  var el=document.getElementById('inst'),go=document.getElementById('instGo'),x=document.getElementById('instX'),how=document.getElementById('instHow'),dp=null;
+  function standalone(){return !!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+  function dismissed(){try{return localStorage.getItem('fifaInstX')==='1'}catch(e){return false}}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+  function show(){if(!standalone()&&!dismissed())el.hidden=false}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
+  window.addEventListener('appinstalled',function(){el.hidden=true;dp=null});
+  if(ios&&!standalone()){setTimeout(show,1500)}
+  go.addEventListener('click',function(){
+    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;el.hidden=true}).catch(function(){});return}
+    how.hidden=false;
+    how.textContent=ios?'بالآيفون: افتح الرابط بمتصفح Safari، اضغط زر المشاركة (المربع والسهم)، ثم "إضافة إلى الشاشة الرئيسية".':'من قائمة المتصفح (النقاط الثلاث) اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".';
+  });
+  x.addEventListener('click',function(){el.hidden=true;try{localStorage.setItem('fifaInstX','1')}catch(e){}});
+})();
+</script>
+</body>
+</html>
